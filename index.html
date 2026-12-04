@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ملف القضية</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12151c;color:#e8e6df;font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+#app{max-width:560px;margin:0 auto;padding:10px 10px 70px}
+h1,h2,h3{margin:6px 0}
+button{font-family:inherit;font-size:15px;background:#c9a24a;color:#1b1608;border:0;border-radius:8px;padding:9px 14px;margin:3px 0;cursor:pointer;font-weight:bold}
+button.g{background:#2b3140;color:#e8e6df}
+button.r{background:#a8322d;color:#fff}
+button:disabled{opacity:.35;cursor:default}
+input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:9px;border-radius:8px;border:1px solid #556;background:#1d222d;color:#eee;margin:3px 0}
+.paper{background:#e6d9b8;color:#2a2418;border-radius:6px;padding:11px;margin:8px 0;border:1px solid #b9a76f;box-shadow:0 2px 0 #0006;position:relative}
+.paper h3{color:#5a1f12;border-bottom:2px dashed #8a7a4a;padding-bottom:3px}
+.stamp{position:absolute;left:8px;top:6px;border:2px solid #a8322d;color:#a8322d;padding:0 8px;font-weight:bold;transform:rotate(-8deg);font-size:13px;opacity:.85}
+.top{position:sticky;top:0;z-index:5;background:#12151c;padding:6px 0;border-bottom:1px solid #333}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#bbb}
+#tm{font-size:20px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums}
+#tm.low{color:#ff6a5a}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:5px 0}
+.tabs button{flex:0 0 auto;padding:7px 10px;font-size:13px;background:#2b3140;color:#ddd;position:relative}
+.tabs button.on{background:#c9a24a;color:#1b1608}
+.badge{background:#d33;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.sus{display:flex;gap:8px;align-items:center;cursor:pointer}
+.av{width:42px;height:42px;border-radius:50%;background:#5a1f12;color:#e6d9b8;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex:0 0 auto}
+.tag{display:inline-block;background:#3b3220;color:#e6d9b8;border-radius:10px;font-size:12px;padding:0 8px;margin:0 2px}
+.q{background:#2a2418;color:#e6d9b8;border-radius:6px;padding:6px 8px;margin:4px 0;font-size:14px}
+.st{border-right:3px solid #5a1f12;padding:2px 8px;margin:5px 0;background:#00000010}
+.row{padding:4px 6px;border-bottom:1px dotted #8a7a4a;font-size:14px}
+.chief{background:#1f2a22;border:1px solid #3d6a4a;border-radius:8px;padding:8px;margin:7px 0}
+.me{background:#262b38;border:1px solid #445;border-radius:8px;padding:8px;margin:7px 0}
+.ok{color:#2b7a2b;font-weight:bold}.bad{color:#a8322d;font-weight:bold}
+.toast{position:fixed;bottom:12px;left:10px;right:10px;max-width:540px;margin:auto;background:#000d;color:#fff;padding:10px;border-radius:8px;z-index:20;text-align:center}
+.cover{position:fixed;inset:0;background:#12151c;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+small{color:#9a8f70}
+.paper small{color:#6b5c33}
+</style></head><body><div id="app"></div>
+<script>
+'use strict';
+// ===== helpers =====
+const $=s=>document.querySelector(s);
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const int=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+function shuffle(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const T0=19*60;
+const lab=t=>hm(T0+20*t)+' - '+hm(T0+20*t+20);
+const ROOMS=[{id:'kitchen',n:'المطبخ'},{id:'living',n:'الصالة'},{id:'garden',n:'الجنينة'},{id:'garage',n:'الجراج'}];
+const RN=id=>id==='study'?'المكتب':ROOMS.find(r=>r.id===id).n;
+const rp=id=>'في '+RN(id);
+const PEOPLE=[['كريم','m'],['عمر','m'],['يوسف','m'],['طارق','m'],['آدم','m'],['سلمى','f'],['هنا','f'],['مريم','f'],['ليلى','f'],['فريدة','f']].map(x=>({n:x[0],g:x[1]}));
+const ROLES={m:['ابن خال صاحب البيت','صديق العيلة','جار من العمارة','مسؤول الصوت في الحفلة','صديق من النادي','سواق العيلة'],f:['بنت عمة صاحب البيت','جارة العيلة','صديقة من الكلية','مسؤولة التصوير','طباخة الحفلة','صديقة قريبة من العيلة']};
+const COLS=['أزرق','أسود','أبيض','أخضر','رمادي','بني'];
+const ITEMS=[{n:'اللابتوب الشخصي بتاع صاحب البيت',v:'اختفى'},{n:'ساعة اليد الدهب',v:'اختفت'},{n:'ظرف فلوس الجمعية',v:'اختفى'},{n:'الكاميرا الاحترافية',v:'اختفت'},{n:'علبة الحلي القديمة',v:'اختفت'}];
+const OCC=['حفلة خطوبة ابن عم صاحب البيت','عيد ميلاد في فيلا العيلة','لمّة العيلة بعد العيد'];
+const PERS={nervous:'عصبي',careful:'دقيق',calm:'هادي'};
+const LEVELS={1:{name:'محقق مبتدئ',n:4,cover:0,frame:0,all:0,limit:2100,cost:60},2:{name:'محقق',n:5,cover:1,frame:0,all:0,limit:1800,cost:75},3:{name:'خبير (الأصعب)',n:6,cover:1,frame:1,all:1,limit:1500,cost:90}};
+const MOT={c:['كان محتاج فلوس بسرعة وفكّر إنه هيرجّعها قبل ما حد ياخد باله','كان مديون وخايف يتفضح قدام العيلة'],f:['صاحب المتهم من زمان ومصدّقش إنه ممكن يعمل كده','كان مديون للمتهم بفلوس وخاف يتخانق معاه','المتهم وعده بخدمة كبيرة مقابل شهادته'],g:['كان متضايق منه بسبب خناقة قديمة','حب يبعّد الشك عن نفسه بأي طريقة'],k:['كان مخبّي إنه قاعد على الموبايل بدل ما يساعد في تجهيز الحفلة وإحراج مش أكتر','كان مخبّي إنه سبّ الحفلة شوية وراح مشوار من غير إذن']};
+
+// ===== case generator =====
+function gen(seed,lvl){for(let a=0;a<60;a++){const cs=gen1(seed+a*1000003,lvl);if(cs&&verify(cs)){cs.seed=seed;cs.lvl=lvl;return cs}}throw new Error('gen')}
+function gen1(seed,lvl){
+ const L=LEVELS[lvl],r=rng(seed*7919+lvl*104729+13),N=L.n;
+ const ppl=shuffle(r,PEOPLE).slice(0,N).map((p,i)=>({id:i,n:p.n,g:p.g,col:pick(r,COLS),pers:pick(r,['nervous','careful','calm'])}));
+ const rm={m:shuffle(r,ROLES.m),f:shuffle(r,ROLES.f)};ppl.forEach(p=>p.role=rm[p.g].pop());
+ const S=int(r,1,2),c=int(r,0,N-1),inn=ppl.map(p=>p.id).filter(i=>i!==c);
+ const Lc=pick(r,ROOMS).id;
+ const wrong=(tr,av)=>pick(r,ROOMS.filter(x=>x.id!==tr&&x.id!==av)).id;
+ const loc=ppl.map(()=>[0,1,2,3].map(()=>pick(r,ROOMS).id));
+ loc[c][S]='study';
+ inn.forEach(i=>{if(loc[i][S]===Lc)loc[i][S]=wrong(Lc)});
+ const h=pick(r,inn),v=pick(r,[0,1,2,3].filter(t=>t!==S));loc[h][v]='study';
+ let f=null,g=null,k=null,d=null;
+ if(L.cover)f=pick(r,inn);
+ if(L.frame)g=pick(r,inn.filter(i=>i!==f));
+ if(L.all)k=pick(r,inn.filter(i=>i!==f&&i!==g));
+ if(g!==null)d=pick(r,inn.filter(i=>i!==g));
+ const liar=new Set([c,f,k].filter(x=>x!==null));
+ const alt={};
+ alt[c]=wrong('study',Lc);
+ if(f!==null)alt[f]=wrong(loc[f][S],Lc);
+ if(k!==null)alt[k]=wrong(loc[k][S],Lc);
+ const pt=ppl.map(()=>[0,1,2,3].map(t=>[T0+20*t+int(r,1,8),T0+20*t+20-int(r,1,8)]));
+ // initial statements (S location) and observation answers
+ const init=ppl.map(p=>{let room=loc[p.id][S];if(p.id===c||p.id===f)room=Lc;else if(p.id===k)room=wrong(loc[p.id][S],Lc);return{k:'loc',who:p.id,t:S,room}});
+ const q1={};ppl.forEach(p=>{q1[p.id]={};[0,1,2,3].filter(t=>t!==S).forEach(t=>{let room=loc[p.id][t];if(p.id===k)room=wrong(room);q1[p.id][t]=room})});
+ const obs=ppl.map(p=>{
+  if(p.id===f)return{k:'obs',who:p.id,t:S,y:c,room:Lc,cover:1};
+  if(p.id===g)return{k:'obs',who:p.id,t:S,y:d,room:'study'};
+  let y,t;do{y=pick(r,ppl.map(q=>q.id).filter(i=>i!==p.id));t=int(r,0,3)}while(y===c&&t===S);
+  let room=loc[y][t];if(p.id===k)room=wrong(room);
+  return{k:'obs',who:p.id,t,y,room}});
+ const cam={};ROOMS.forEach(R=>cam[R.id]=[0,1,2,3].map(t=>ppl.filter(p=>loc[p.id][t]===R.id).map(p=>p.id)));
+ const door=[0,1,2,3].map(t=>t===S?null:ppl.filter(p=>loc[p.id][t]==='study').map(p=>p.id));
+ const P=2;const it=pick(r,ITEMS),occ=pick(r,OCC);
+ const seen=T0+20*S+int(r,1,4),found=T0+20*S+20-int(r,1,4);
+ const others=shuffle(r,inn);
+ const forensic=[
+  {id:'fp',n:'بصمات على الخزنة',res:()=>{const x=others[0];const pr=shuffle(r2(seed+1),[c,x]);return`البصمة الجزئية بتطابق واحد من اتنين: ${ppl[pr[0]].n} أو ${ppl[pr[1]].n}.`}},
+  {id:'shoe',n:'آثار حذاء قدام الخزنة',res:()=>`الأثر بيخص حذاء ${ppl[c].g==='m'?'رجالي':'حريمي'}.`},
+  {id:'fab',n:'خيط قماش على قفل الدرج',res:()=>`الخيط لونه ${ppl[c].col}.`},
+  {id:'code',n:'الكود بتاع الخزنة',res:()=>{const tri=shuffle(r2(seed+2),[c,others[1%others.length],others[2%others.length]].filter((x,i,a)=>a.indexOf(x)===i));return`الخزنة اتفتحت بالكود الصح، والكود يعرفه: ${tri.map(i=>ppl[i].n).join('، ')}.`}}
+ ];
+ const wit=ppl[0]&&{n:'عم سيد (الجار)'};
+ return{N,ppl,S,c,f,g,k,d,h,v,Lc,loc,liar,alt,pt,init,q1,obs,cam,door,it,occ,seen,found,forensic,wit,motive:{c:pick(r,MOT.c),f:pick(r,MOT.f),g:pick(r,MOT.g),k:pick(r,MOT.k)}}}
+function r2(s){return rng(s*31+7)}
+function verify(cs){
+ const{ppl,S,c,cam,loc}=cs;
+ if(ppl.filter(p=>loc[p.id][S]==='study').length!==1)return false;
+ const nocam=ppl.filter(p=>!ROOMS.some(R=>cam[R.id][S].includes(p.id))).map(p=>p.id);
+ if(nocam.length!==1||nocam[0]!==c)return false;
+ if(cam[cs.Lc][S].length!==0)return false;
+ if(cs.f!==null&&cs.alt[cs.f]===cs.Lc)return false;
+ return true}
+
+// ===== game state =====
+var G=null,timer=null;
+const SRC=cs=>[...ROOMS.map(R=>({id:'cam_'+R.id,type:'cam',room:R.id,n:'كاميرا '+R.n})),{id:'door',type:'door',n:'حساس باب المكتب'},{id:'wit',type:'wit',n:'الجار عم سيد (شاهد من برة)'}];
+function rowsOf(cs,s){
+ if(s.type==='cam')return[0,1,2,3].map(t=>({id:s.id+':'+t,src:s.id,room:s.room,t,names:cs.cam[s.room][t],text:`${s.n} | ${lab(t)}: `+(cs.cam[s.room][t].length?cs.cam[s.room][t].map(i=>cs.ppl[i].n).join('، '):'مفيش حد')}));
+ if(s.type==='door')return[0,1,2,3].map(t=>({id:'door:'+t,src:'door',room:'study',t,names:cs.door[t],text:`حساس باب المكتب | ${lab(t)}: `+(cs.door[t]===null?'معطّل (مفيش بيانات)':cs.door[t].length?'دخل: '+cs.door[t].map(i=>cs.ppl[i].n).join('، '):'محدش دخل')}));
+ return[{id:'wit:'+cs.S,src:'wit',room:cs.Lc,t:cs.S,names:[],text:`عم سيد (الجار) | ${lab(cs.S)}: كنت قاعد في البلكونة قدام ${RN(cs.Lc)} وشايفه كويس طول الفترة دي، ومحدش كان فيه.`}]}
+function sText(cs,s){
+ const p=cs.ppl[s.who];let b;
+ if(s.k==='forgot')return`مش فاكر والله... كل حاجة اتلخبطت في دماغي.`;
+ if(s.k==='loc')b=`كنت ${rp(s.room)} في الفترة ${lab(s.t)}`;
+ else{const y=cs.ppl[s.y];b=s.cover?`${y.n} كان${y.g==='f'?'ت':''} معايا ${rp(s.room)} في الفترة ${lab(s.t)}`:`شفت ${y.n} ${s.room==='study'?'داخل المكتب':rp(s.room)} في الفترة ${lab(s.t)}`}
+ const[a,z]=cs.pt[s.who][s.t];
+ if(p.pers==='careful')b+=s.k==='loc'?` (من ${hm(a)} لحد ${hm(z)} بالظبط)`:` (الساعة ${hm(a)} بالظبط)`;
+ if(p.pers==='nervous')b='مم... مش متأكد أوي بس '+b;
+ return b}
+function fmt(s){const m=Math.max(0,Math.floor(s/60)),x=Math.max(0,s%60);return pad(m)+':'+pad(x)}
+function log(t){G.book.push({ts:fmt(G.L.limit-G.timeLeft),t})}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function chief(id,text){if(G.cf[id])return;G.cf[id]=1;G.chat.push({from:'c',text});G.unread++}
+function caseNo(){return'ق-2026-'+String(1000+G.seed%9000)}
+
+// ===== actions =====
+var A={
+ menu(){clearInterval(timer);G=null;draw()},
+ start(o){
+  const lvl=o.lvl||3,seed=o.seed||Math.floor(Math.random()*900000)+1000;
+  const cs=gen(seed,lvl),L=LEVELS[lvl];
+  const players=o.players&&o.players.length>1?o.players:null;
+  G={cs,L,seed,lvl,name:o.name||'المحقق',players,cur:0,cover:false,timeLeft:L.limit,tab:'file',stm:[],evid:[],opened:{},qTot:0,qPer:{},book:[],flags:new Set(),contr:[],against:new Set(),fUsed:{},hint:0,chat:[],unread:0,cf:{},visited:{file:1},ca:'',cb:'',rep:{n:'',i:'',c:''},conf:false,ended:null,notes:''};
+  cs.ppl.forEach(p=>G.stm.push({id:'s'+G.stm.length,...cs.init[p.id],src:'الإفادة الأولية'}));
+  cs.sources=SRC(cs).map((s,i)=>({...s,owner:i%(players?players.length:1)}));
+  log(`فتحت القضية ${caseNo()} باسم ${G.name}`);
+  chief('start',`أهلاً يا ${G.name}. أنا اللواء حسام، رئيس المباحث. القضية دي على مكتبك: ${cs.it.n} ${cs.it.v} من المكتب في ${cs.occ}. معاك ${Math.round(L.limit/60)} دقيقة. ابدأ بالإفادات الأولية وبعدها استجوب بحساب، معاك 6 أسئلة بس.`);
+  clearInterval(timer);timer=setInterval(()=>A.adv(1),1000);draw()},
+ adv(n){if(!G||G.ended)return;G.timeLeft-=n;const t=$('#tm');if(t){t.textContent=fmt(G.timeLeft);t.className=G.timeLeft<G.L.limit*.2?'low':''}
+  A.cheifTime();if(G.timeLeft<=0)A.finish('timeout')},
+ cheifTime(){const L=G.L.limit,tl=G.timeLeft,b=G.unread;
+  if(tl<=L*.5)chief('half',`نص الوقت عدّى يا ${G.name}. محتاج منك تحديث دلوقتي: عندك مشتبه؟ ابعتلي اسمه من تبويب الرئيس.`);
+  if(tl<=L*.2)chief('late',`فاضل أقل من ${Math.ceil(tl/60)+1} دقيقة. الصحافة بدأت تسأل. عايز اسم المتهم في التقرير قبل ما الوقت يخلص.`);
+  if(tl<=L*.06)chief('last',`دقيقة وتتقفل القضية. اكتب التقرير حالاً.`);
+  if(G.unread!==b){const e=$('#cb');if(e)e.textContent=G.unread||''}},
+ tab(t){if(G.cover)return;G.tab=t;if(!G.visited[t]){G.visited[t]=1;const m={sus:`وصلتني إنك بدأت الاستجواب. افتكر: 6 أسئلة بس، و3 لكل مشتبه. الشخصيات بتفرق: العصبي بينسى، الدقيق بيقول الوقت بالظبط، واللي يغيّر كلامه لو سألته تاني ممكن يكون بيكذب.`,evid:`الأدلة عندك دلوقتي. الكاميرات والحساس بيقولوا الحقيقة، لكن الشهادات لأ. الفحص الجنائي معاك منه 3 بس.`,contr:`دي أهم شاشة. اربط دليل بشهادة، ولو مفيش تناقض مؤكد مش هقبل اتهام. التخمين مش دليل.`,report:`قبل ما تقدّم التقرير: لازم يكون عندك تناقض مؤكد ضد المتهم. لما تكتب اسمه وتقفل القضية مفيش رجوع.`}[t];if(m)chief('t'+t,m)}
+  if(t==='chief')G.unread=0;draw()},
+ flag(i){G.flags.has(i)?G.flags.delete(i):G.flags.add(i);log(G.flags.has(i)?`علّمت ${G.cs.ppl[i].n} كمشتبه فيه`:`شلت العلامة عن ${G.cs.ppl[i].n}`);draw()},
+ sel(i){G.selSus=G.selSus===i?null:i;draw()},
+ canAsk(i){return G.qTot<6&&(G.qPer[i]||0)<3},
+ spend(i){G.qTot++;G.qPer[i]=(G.qPer[i]||0)+1;if(G.qTot===6)chief('qdone',`خلصت أسئلتك. اشتغل على الأدلة والتناقضات دلوقتي.`)},
+ addSt(s,why){const o={id:'s'+G.stm.length,...s,src:why};G.stm.push(o);return o},
+ q1(i,t){if(!A.canAsk(i))return;t=+t;const cs=G.cs,p=cs.ppl[i];A.spend(i);
+  const s=p.pers==='nervous'?{k:'forgot',who:i,t}:{k:'loc',who:i,t,room:cs.q1[i][t]};const o=A.addSt(s,'استجواب');
+  log(`سألت ${p.n}: كنت فين ${lab(t)}؟ رد: ${sText(cs,o)}`);draw()},
+ q2(i){if(!A.canAsk(i)||G.qa&&G.qa[i+'o'])return;G.qa=G.qa||{};G.qa[i+'o']=1;const cs=G.cs,p=cs.ppl[i];A.spend(i);
+  const o=A.addSt(cs.obs[i],'استجواب');log(`سألت ${p.n}: شفت مين؟ رد: ${sText(cs,o)}`);draw()},
+ q3(i){if(!A.canAsk(i)||G.qa&&G.qa[i+'r'])return;G.qa=G.qa||{};G.qa[i+'r']=1;const cs=G.cs,p=cs.ppl[i];A.spend(i);
+  const room=cs.liar.has(i)?cs.alt[i]:cs.init[i].room;const o=A.addSt({k:'loc',who:i,t:cs.S,room},'استجواب تاني');
+  log(`سألت ${p.n} تاني عن الفترة ${lab(cs.S)}. رد: ${sText(cs,o)}`+(cs.liar.has(i)?' (الرواية اتغيّرت)':''));draw()},
+ open(id){const cs=G.cs,s=cs.sources.find(x=>x.id===id);if(G.opened[id])return;
+  if(G.players&&s.owner!==G.cur){toast('المصدر ده مع '+G.players[s.owner]);return}
+  G.opened[id]=1;G.timeLeft-=G.L.cost;rowsOf(cs,s).forEach(r=>G.evid.push({...r,owner:s.owner}));
+  log(`فتحت ${s.n} (-${G.L.cost} ثانية)`);chief('src',`وصلني إنك فتحت أول مصدر. ابعتلي تحديث بسيط: مين أقرب مشتبه عندك لحد دلوقتي؟`);
+  if(G.timeLeft<=0)return A.finish('timeout');draw()},
+ vis(){return G.players?G.evid.filter(e=>e.owner===G.cur):G.evid},
+ forensic(id){const f=G.cs.forensic.find(x=>x.id===id);if(G.fUsed[id])return;if(Object.keys(G.fUsed).length>=3){toast('استهلكت التحاليل التلاتة');return}
+  G.fUsed[id]=f.res();G.timeLeft-=60;log(`حلّلت "${f.n}": ${G.fUsed[id]}`);draw()},
+ hintUse(){if(G.hint)return;G.hint=1;G.timeLeft-=300;const cs=G.cs;log('طلبت التلميح (-5 دقايق)');
+  G.hintText=`الكاميرات بتقول الحقيقة والشهادات ممكن تكذب. في الفترة ${lab(cs.S)} الحساس مقطوع، فاعرف مين بالظبط ظهر على كاميرا في الفترة دي ومين لأ. وبعدين دور على تناقض عنده.`;draw()},
+ setC(w,v){G['c'+w]=v},
+ check(){const cs=G.cs;const a=G.stm.find(s=>s.id===G.ca);if(!a||!G.cb)return toast('اختار شهادة ودليل');
+  const b=G.cb[0]==='e'?{ev:G.evid.find(e=>e.id===G.cb.slice(1))}:{st:G.stm.find(s=>s.id===G.cb.slice(1))};
+  const res=evalC(cs,a,b);const lbl=`${cs.ppl[a.who].n}: "${sText(cs,a)}" ↔ ${b.ev?b.ev.text:cs.ppl[b.st.who].n+': "'+sText(cs,b.st)+'"'}`;
+  G.contr.push({lbl,res:res.r,msg:res.m});
+  if(res.r==='contra'){G.against.add(a.who);if(b.st)G.against.add(a.who);log(`تناقض مؤكد: ${lbl}`);chief('firstC',`كويس. تناقض مؤكد. ابعتلي مين صاحبه من تبويب الرئيس وقوّي الملف.`)}
+  else{G.timeLeft-=20;log(`فحصت ارتباط بدون تناقض (-20 ث): ${lbl} → ${res.m}`)}
+  G.res=res;draw()},
+ upd(){const v=$('#upd').value;if(v==='')return toast('اختار اسم');const i=+v,n=G.cs.ppl[i].n;log(`بعت للرئيس تحديث: أشك في ${n}`);
+  G.chat.push({from:'m',text:`تحديث: أشك في ${n}.`});
+  G.chat.push({from:'c',text:G.against.has(i)?`فهمت. عندك تناقض مؤكد ضد ${n}. كمّل وقوّي الملف وراجع الوقت.`:`${n}؟ ده شك من غير سند لحد دلوقتي. هاتلي تناقض مؤكد الأول والوقت بيجري.`});draw()},
+ pass(){if(!G.players)return;G.cur=(G.cur+1)%G.players.length;G.cover=true;log('سلّمت الموبايل لـ '+G.players[G.cur]);draw()},
+ ready(){G.cover=false;draw()},
+ rep(k,v){G.rep[k]=v;G.conf=false},
+ file(){const cs=G.cs,n=norm(G.rep.n);if(!n)return toast('اكتب اسم المتهم في التقرير');
+  const id=cs.ppl.findIndex(p=>norm(p.n)===n);if(id<0)return toast('الاسم مش من المشتبهين');
+  if(G.rep.i==='')return toast('اختار فترة السرقة');
+  if(cs.lvl>1&&G.rep.c==='')return toast('اختار مين غطّى على المتهم');
+  if(!G.against.has(id)){G.chat.push({from:'c',text:`مش هقبل اتهام ${cs.ppl[id].n} من غير تناقض مؤكد ضده. ارجع شاشة التناقض.`});G.unread++;draw();return toast('مفيش تناقض مؤكد ضد '+cs.ppl[id].n)}
+  if(!G.conf){G.conf=true;draw();return}
+  G.acc=id;A.finish('filed')},
+ finish(kind){if(G.ended)return;clearInterval(timer);const cs=G.cs;let st='timeout',sc=0,fi=null;
+  if(kind==='filed'){const ok=G.acc===cs.c,ti=+G.rep.i===cs.S,cv=cs.lvl===1||(cs.f!==null&&+G.rep.c===cs.f);
+   fi={ok,ti,cv};st=ok?'solved':'escaped';
+   if(ok)sc=500+(ti?150:0)+(cv?150:0)+Math.min(5,G.against.size+G.contr.filter(x=>x.res==='contra').length)*20+Math.round(200*Math.max(0,G.timeLeft)/G.L.limit)-(G.hint?50:0)}
+  G.ended={st,sc,fi,taken:G.L.limit-Math.max(0,G.timeLeft)};
+  log(st==='solved'?'قفلت القضية: المتهم صح':st==='escaped'?'قفلت القضية: اتهمت الشخص الغلط والمتهم الحقيقي هرب':'الوقت خلص والقضية اتقفلت');
+  const ar=JSON.parse(localStorage.getItem('det_arch')||'[]');
+  ar.unshift({no:caseNo(),name:G.name,lvl:G.lvl,st,sc,time:G.ended.taken,d:new Date().toLocaleDateString('ar-EG'),culprit:st==='solved'?cs.ppl[cs.c].n:'—'});
+  localStorage.setItem('det_arch',JSON.stringify(ar.slice(0,100)));draw()}
+};
+function norm(s){return(s||'').trim().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ')}
+function evalC(cs,a,b){
+ if(a.k==='forgot')return{r:'none',m:'الشاهد ده قال إنه مش فاكر، مفيش ادعاء تفحصه.'};
+ const subj=a.k==='loc'?a.who:a.y;
+ if(b.ev){const e=b.ev;
+  if(e.t!==a.t)return{r:'none',m:'الدليل ده عن فترة تانية ومالوش علاقة بالشهادة.'};
+  if(e.names===null)return{r:'inc',m:'الحساس كان معطّل في الفترة دي، الدليل مش حاسم.'};
+  const inn=e.names.includes(subj),sn=cs.ppl[subj].n;
+  if(a.room===e.room)return inn?{r:'support',m:`مفيش تناقض. الدليل بيأكد إن ${sn} كان ${rp(a.room)}.`}:{r:'contra',m:`تناقض مؤكد! الشهادة بتقول إن ${sn} كان ${rp(a.room)} لكن الدليل مفيهوش اسمه.`};
+  return inn?{r:'contra',m:`تناقض مؤكد! الدليل بيظهر ${sn} ${rp(e.room)} مش ${rp(a.room)}.`}:{r:'none',m:'الدليل بيخص مكان تاني ومش بيذكر الشخص ده، مفيش علاقة.'}}
+ const o=b.st;
+ if(o.k==='forgot'||o.t!==a.t||o.k!==a.k||(a.k==='loc'?o.who!==a.who:(o.y!==a.y||o.who!==a.who)))return{r:'none',m:'الشهادتين مش عن نفس الواقعة، مفيش علاقة.'};
+ return o.room!==a.room?{r:'contra',m:'تناقض مؤكد! نفس الشخص غيّر روايته عن نفس الفترة.'}:{r:'support',m:'الشهادتين متطابقتين، مفيش تناقض.'}}
+
+// ===== views =====
+function stat(){return JSON.parse(localStorage.getItem('det_arch')||'[]')}
+function draw(){
+ const el=$('#app');
+ if(!G){el.innerHTML=menuV();return}
+ if(G.ended){el.innerHTML=endV();return}
+ const tabs=[['file','الملف'],['sus','المشتبهين'],['evid','الأدلة'],['contr','التناقض'],['book','الدفتر'],['chief','الرئيس'],['report','التقرير']];
+ el.innerHTML=(G.cover?`<div class="cover"><h2>سلّم الموبايل لـ ${G.players[G.cur]}</h2><p>كل لاعب بيشوف أدلته بس. اقعدوا واتكلموا وجمّعوا اللي شفتوه.</p><button onclick="A.ready()">أنا ${G.players[G.cur]}، جاهز</button></div>`:'')+
+ `<div class="top"><div class="bar"><span>${caseNo()} | ${G.name}${G.players?' | الدور: '+G.players[G.cur]:''}</span><span id="tm">${fmt(G.timeLeft)}</span></div>
+ <div class="tabs">${tabs.map(t=>`<button class="${G.tab===t[0]?'on':''}" onclick="A.tab('${t[0]}')">${t[1]}${t[0]==='chief'?`<span class="badge" id="cb">${G.unread||''}</span>`:''}</button>`).join('')}</div></div>`+
+ ({file:fileV,sus:susV,evid:evidV,contr:contrV,book:bookV,chief:chiefV,report:repV}[G.tab])();
+}
+function menuV(){const ar=stat(),sv=ar.filter(x=>x.st==='solved'),best=l=>{const b=sv.filter(x=>x.lvl===l).sort((a,b)=>a.time-b.time)[0];return b?fmt(b.time):'—'};
+ return`<div class="paper"><span class="stamp">سري</span><h2>قسم التحقيقات | ملف قضية</h2><p>انت محقق جديد في القسم. كل قضية عليها رقم، ومعاك دفتر، ورئيس بيتابعك. القضية بتتولّد جديدة كل مرة والمتهم بيتغير.</p></div>
+ <label>اسم المحقق</label><input id="nm" value="${localStorage.getItem('det_name')||'محمد'}">
+ <label>مستوى القضية</label><select id="lv"><option value="1">1 - محقق مبتدئ (4 مشتبهين)</option><option value="2">2 - محقق (5 مشتبهين، شاهد كداب)</option><option value="3" selected>3 - خبير، الأصعب (6 مشتبهين، 3 بيكدبوا)</option></select>
+ <label>لعب جماعي على نفس الموبايل (أسامي اللاعبين مفصولة بفاصلة، سيبها فاضية للعب فردي)</label><input id="pl" placeholder="مثال: محمد، ياسين">
+ <label>كود قضية (اختياري، نفس الكود بيدّي نفس القضية)</label><input id="sd" inputmode="numeric" placeholder="فاضي = قضية جديدة عشوائية">
+ <button style="width:100%" onclick="A.go()">افتح القضية</button>
+ <div class="paper"><h3>الأرشيف</h3><p>قضايا محلولة: <b>${sv.length}</b> من ${ar.length} | أحسن وقت: مبتدئ ${best(1)} | محقق ${best(2)} | خبير ${best(3)}</p>
+ ${ar.slice(0,12).map(x=>`<div class="row">${x.no} | ${x.name} | ${LEVELS[x.lvl].name} | <b class="${x.st==='solved'?'ok':'bad'}">${{solved:'اتحلّت',escaped:'المتهم هرب',timeout:'الوقت خلص'}[x.st]}</b> | نقاط ${x.sc} | ${fmt(x.time)} | ${x.d}</div>`).join('')||'<small>مفيش قضايا لسه.</small>'}</div>`}
+A.go=()=>{const n=$('#nm').value.trim()||'المحقق';localStorage.setItem('det_name',n);const pl=$('#pl').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,4);A.start({name:n,lvl:+$('#lv').value,seed:+$('#sd').value||0,players:pl})};
+function fileV(){const cs=G.cs,L=G.L;
+ const sd=cs.seen,fd=cs.found;
+ return`<div class="paper"><span class="stamp">قيد التحقيق</span><h3>ملف قضية ${caseNo()}</h3>
+ <p><b>المحقق المسؤول:</b> ${G.name}<br><b>المستوى:</b> ${L.name}<br><b>الكود:</b> ${G.seed}</p>
+ <p>في ${cs.occ} في بيت عم هشام، ${cs.it.n} ${cs.it.v} من المكتب (الدور التاني). عم هشام شافها آخر مرة الساعة <b>${hm(sd)}</b>، واكتشف إنها ${cs.it.v} الساعة <b>${hm(fd)}</b>. حساس باب المكتب كان مقطوع في الفترة دي. المكتب كان فيه شخص واحد بس وقت السرقة، وباقي الضيوف كانوا موزعين على أوضّ البيت (المطبخ، الصالة، الجنينة، الجراج) وفيها كاميرات.</p>
+ <p><b>جدول الفترات:</b><br>${[0,1,2,3].map(t=>`فترة ${t+1}: ${lab(t)}`).join('<br>')}</p>
+ <p><b>قواعد التحقيق:</b> 6 أسئلة بس (3 لكل مشتبه). فتح أي مصدر دليل بيخصم ${L.cost} ثانية. 3 تحاليل جنائية بس. لازم تناقض مؤكد قبل الاتهام. اتهام غلط = المتهم الحقيقي يهرب والقضية تتقفل.</p>
+ ${G.hintText?`<div class="q">${G.hintText}</div>`:`<button class="g" onclick="A.hintUse()">تلميح واحد (-5 دقايق)</button>`}</div>`}
+function susV(){const cs=G.cs;
+ return cs.ppl.map(p=>{const open=G.selSus===p.id,sts=G.stm.filter(s=>s.who===p.id),fl=G.flags.has(p.id);
+  return`<div class="paper"><div class="sus" onclick="A.sel(${p.id})"><div class="av">${p.n[0]}</div><div><b>${p.n}</b> ${fl?'<span class="tag">⚑ مشتبه</span>':''}<br><small>${p.role} | لابس ${p.col}</small><br><span class="tag">${PERS[p.pers]}</span><span class="tag">أسئلة: ${G.qPer[p.id]||0}/3</span></div></div>
+  ${open?`<div>${sts.map(s=>`<div class="st" data-id="${s.id}" data-who="${s.who}" data-k="${s.k}" data-t="${s.t}" data-y="${s.y===undefined?'':s.y}"><small>${s.src}</small><br>"${sText(cs,s)}"</div>`).join('')}
+  <button class="g" onclick="A.flag(${p.id})">${fl?'شيل العلامة':'علّم كمشتبه فيه'}</button><hr>
+  <small>أسئلة (متبقي ${6-G.qTot} من 6):</small><br>
+  <select id="q1t${p.id}">${[0,1,2,3].filter(t=>t!==cs.S).map(t=>`<option value="${t}">${lab(t)}</option>`).join('')}</select>
+  <button ${A.canAsk(p.id)?'':'disabled'} onclick="A.q1(${p.id},$('#q1t${p.id}').value)">كنت فين في الفترة دي؟</button><br>
+  <button ${A.canAsk(p.id)&&!(G.qa&&G.qa[p.id+'o'])?'':'disabled'} onclick="A.q2(${p.id})">شفت مين؟</button>
+  <button ${A.canAsk(p.id)&&!(G.qa&&G.qa[p.id+'r'])?'':'disabled'} onclick="A.q3(${p.id})">ثبّت أقوالك عن وقت السرقة</button></div>`:''}</div>`}).join('')}
+function evidV(){const cs=G.cs,vis=A.vis();
+ return`<div class="paper"><span class="stamp">أحراز</span><h3>أرشيف الأدلة</h3><small>كل مصدر بتفتحه بيخصم ${G.L.cost} ثانية.${G.players?' كل لاعب بيفتح مصادره بس.':''}</small>
+ ${cs.sources.map((s,i)=>`<div class="row"><b>حرز A-${10+i}</b> ${s.n} ${G.opened[s.id]?'<span class="ok">(مفتوح)</span>':G.players&&s.owner!==G.cur?`<small>(مع ${G.players[s.owner]})</small>`:`<button onclick="A.open('${s.id}')">افتح</button>`}</div>`).join('')}</div>
+ ${vis.length?`<div class="paper"><h3>السجلات</h3>${vis.map(e=>`<div class="row" data-id="${e.id}" data-room="${e.room}" data-t="${e.t}" data-names="${e.names===null?'null':e.names.join(',')}">${e.text}</div>`).join('')}</div>`:''}
+ <div class="paper"><h3>المعمل الجنائي (متبقي ${3-Object.keys(G.fUsed).length} تحليل)</h3>
+ ${cs.forensic.map(f=>`<div class="row">${f.n} ${G.fUsed[f.id]?`<div class="q">${G.fUsed[f.id]}</div>`:`<button class="g" onclick="A.forensic('${f.id}')">حلّل (-60 ث)</button>`}</div>`).join('')}</div>`}
+function contrV(){const cs=G.cs,sts=G.stm.filter(s=>s.k!=='forgot'),vis=A.vis();
+ return`<div class="paper"><h3>شاشة التناقض</h3><small>اختار شهادة ودليل (أو شهادة تانية) واللعبة هتقولك فيه تناقض ولا لأ. فحص من غير تناقض بيخصم 20 ثانية.</small>
+ <label>الشهادة</label><select id="ca" onchange="A.setC('a',this.value)"><option value="">-- اختار --</option>${sts.map(s=>`<option value="${s.id}" ${G.ca===s.id?'selected':''}>${cs.ppl[s.who].n}: ${sText(cs,s).slice(0,55)}</option>`).join('')}</select>
+ <label>اربطها بـ</label><select id="cb2" onchange="A.setC('b',this.value)"><option value="">-- اختار --</option>${vis.map(e=>`<option value="e${e.id}" ${G.cb==='e'+e.id?'selected':''}>دليل: ${e.text.slice(0,60)}</option>`).join('')}${sts.map(s=>`<option value="s${s.id}" ${G.cb==='s'+s.id?'selected':''}>أقوال ${cs.ppl[s.who].n}: ${sText(cs,s).slice(0,45)}</option>`).join('')}</select>
+ <button style="width:100%" onclick="A.check()">افحص التناقض</button>
+ ${G.res?`<div class="q ${G.res.r==='contra'?'ok':''}" id="cres" data-r="${G.res.r}">${G.res.m}</div>`:''}</div>
+ <div class="paper"><h3>الفحوصات (${G.contr.length})</h3>${G.contr.slice().reverse().map(c=>`<div class="row">${c.res==='contra'?'<b class="ok">تناقض</b>':'<span class="bad">لا</span>'} ${c.lbl}</div>`).join('')||'<small>لسه</small>'}</div>`}
+function bookV(){return`<div class="paper"><span class="stamp">دفتر</span><h3>دفتر المحقق ${G.name}</h3><small>بيتسجل فيه كل اللي عملته.</small>${G.book.map(b=>`<div class="row"><small>[${b.ts}]</small> ${b.t}</div>`).join('')}
+ <label>ملاحظاتك</label><textarea rows="4" oninput="G.notes=this.value">${G.notes}</textarea></div>`}
+function chiefV(){const cs=G.cs;return`<div class="paper"><h3>اللواء حسام، رئيس المباحث</h3></div>${G.chat.map(m=>`<div class="${m.from==='c'?'chief':'me'}"><small>${m.from==='c'?'اللواء حسام':G.name}</small><br>${m.text}</div>`).join('')}
+ <div class="paper"><h3>ابعت تحديث للرئيس</h3><select id="upd"><option value="">-- أشك في --</option>${cs.ppl.map(p=>`<option value="${p.id}">${p.n}</option>`).join('')}</select><button onclick="A.upd()">ابعت</button></div>`}
+function repV(){const cs=G.cs;
+ return`<div class="paper"><span class="stamp">التقرير النهائي</span><h3>التقرير النهائي للقضية ${caseNo()}</h3>
+ <p>أنا المحقق <b>${G.name}</b> أقدّم تقريري وأتهم رسمياً:</p>
+ <label>اسم المتهم (اكتبه بإيدك)</label><input id="rn" value="${G.rep.n}" oninput="A.rep('n',this.value)" placeholder="اكتب الاسم هنا">
+ <label>فترة السرقة</label><select id="ri" onchange="A.rep('i',this.value)"><option value="">-- اختار --</option>${[0,1,2,3].map(t=>`<option value="${t}" ${G.rep.i===String(t)?'selected':''}>${lab(t)}</option>`).join('')}</select>
+ ${cs.lvl>1?`<label>مين كذب عشان يغطي على المتهم؟</label><select id="rc" onchange="A.rep('c',this.value)"><option value="">-- اختار --</option>${cs.ppl.map(p=>`<option value="${p.id}" ${G.rep.c===String(p.id)?'selected':''}>${p.n}</option>`).join('')}</select>`:''}
+ <p><small>تناقضات مؤكدة عندك ضد: ${[...G.against].map(i=>cs.ppl[i].n).join('، ')||'لسه ولا حد'}</small></p>
+ <button class="${G.conf?'r':''}" style="width:100%" onclick="A.file()">${G.conf?'وقّع وأقفل القضية (نهائي، مفيش رجوع)':'جهّز التقرير'}</button></div>`}
+function endV(){const cs=G.cs,e=G.ended,c=cs.ppl[cs.c];
+ const msg={solved:`تمام يا ${G.name}. القضية اتحلّت. اللواء حسام مبسوط منك.`,escaped:`للأسف يا ${G.name}. اتهمت ${G.acc!==undefined?cs.ppl[G.acc].n:''} وده مش هو. المتهم الحقيقي هرب والقضية اتقفلت.`,timeout:`الوقت خلص من غير تقرير. القضية اتقفلت والمتهم هرب.`}[e.st];
+ const cl=(i)=>cs.ppl[i].n;
+ return`<div class="paper"><span class="stamp">${e.st==='solved'?'اتحلّت':'مقفولة'}</span><h2>${msg}</h2>
+ <p>نقاط: <b>${e.sc}</b> | الوقت: <b>${fmt(e.taken)}</b> | ${caseNo()}</p>
+ ${e.fi?`<p>المتهم: <b class="${e.fi.ok?'ok':'bad'}">${e.fi.ok?'صح':'غلط'}</b> | الفترة: <b class="${e.fi.ti?'ok':'bad'}">${e.fi.ti?'صح':'غلط'}</b> | اللي غطّى: <b class="${e.fi.cv?'ok':'bad'}">${e.fi.cv?'صح':'غلط'}</b></p>`:''}</div>
+ <div class="paper"><h3>الحل بالتفصيل</h3>
+ <p>السرقة حصلت في الفترة <b>${lab(cs.S)}</b>. السارق: <b>${cl(cs.c)}</b> (${c.role}). ${cl(cs.c)} قال إنه كان ${rp(cs.init[cs.c].room)}، لكن ${RN(cs.Lc)} كان فاضي في الفترة دي، وكاميرات البيت ما سجلتوش في أي أوضة. هو الوحيد اللي مظهرش على أي كاميرا. الدافع: ${cs.motive.c}.</p>
+ <p>باقي المشتبهين ظهروا على الكاميرات في الفترة دي:<br>${cs.ppl.filter(p=>p.id!==cs.c).map(p=>`${p.n}: ${rp(cs.loc[p.id][cs.S])}`).join('<br>')}</p>
+ ${cs.f!==null?`<p>الكداب اللي غطّى على السارق: <b>${cl(cs.f)}</b>. قال إن ${cl(cs.c)} كان معاه ${rp(cs.Lc)}، والكاميرا بتقول إن ${cl(cs.f)} كان ${rp(cs.loc[cs.f][cs.S])}. السبب: ${cs.motive.f}.</p>`:''}
+ ${cs.g!==null?`<p>${cl(cs.g)} اتهم ${cl(cs.d)} إنه كان في المكتب، وده غلط لأن ${cl(cs.d)} ظهر ${rp(cs.loc[cs.d][cs.S])}. السبب: ${cs.motive.g}.</p>`:''}
+ ${cs.k!==null?`<p>${cl(cs.k)} كذب في كل حاجة تقريباً، لكن كاميرا ${rp(cs.loc[cs.k][cs.S])} بتثبت مكانه الحقيقي. السبب: ${cs.motive.k}.</p>`:''}
+ <p>${cl(cs.h)} دخل المكتب في الفترة ${lab(cs.v)} (قبل أو بعد السرقة) وده مش ليه علاقة.</p></div>
+ <div class="paper"><h3>دفتر المحقق</h3>${G.book.map(b=>`<div class="row"><small>[${b.ts}]</small> ${b.t}</div>`).join('')}</div>
+ <button style="width:100%" onclick="A.start({name:G.name,lvl:G.lvl,players:G.players})">قضية جديدة (نفس المستوى)</button>
+ <button class="g" style="width:100%" onclick="A.menu()">القايمة والأرشيف</button>`}
+draw();
+</script></body></html>
