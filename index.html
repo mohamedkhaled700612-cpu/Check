@@ -36,8 +36,428 @@ input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:9px;
 .cover{position:fixed;inset:0;background:#12151c;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 small{color:#9a8f70}
 .paper small{color:#6b5c33}
+
+#stage{margin:6px 0}#cv{width:100%;height:40vh;min-height:230px;max-height:420px;border-radius:12px;background:#0b0d12;display:block;touch-action:none}
+#act{min-height:44px;padding:4px 0;text-align:center}
+#pad{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0;direction:ltr;user-select:none;-webkit-user-select:none}
+#pad div{display:flex;gap:6px}.pd{width:64px;height:54px;font-size:22px;background:#2b3140;color:#e8e6df;touch-action:none}
+#nav{display:flex;gap:4px;overflow-x:auto;padding:6px 0}#nav button{flex:0 0 auto;padding:7px 10px;font-size:13px}#nav button.on{background:#c9a24a;color:#1b1608}
+#sheet{position:fixed;left:0;right:0;top:44px;bottom:0;background:#12151cfa;z-index:15;overflow-y:auto;padding:8px 10px 60px;max-width:560px;margin:0 auto}
+.hide{display:none!important}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:58px;z-index:7;display:flex;justify-content:center;gap:8px;direction:ltr;user-select:none}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:58px;z-index:7;display:flex;justify-content:center;gap:8px;direction:ltr;user-select:none}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:58px;z-index:7;display:flex;justify-content:center;gap:8px;direction:ltr;user-select:none}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:58px;z-index:7;display:flex;justify-content:center;gap:8px;direction:ltr;user-select:none}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:58px;z-index:7;display:flex;justify-content:center;gap:8px;direction:ltr;user-select:none}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+body.fp.ended #app{background:#0b0d12f2}
+.hero{position:relative;text-align:center;margin:4px 0 12px;padding:10px 8px 14px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#2a2030,#08090c 70%)}
+.hero canvas{width:190px;height:262px;display:block;margin:0 auto;filter:drop-shadow(0 0 24px #ffd9a055)}
+.hero .hname{color:#ffe9b0;font-size:14px;margin-top:4px;letter-spacing:1px}
+.hero .hmsg{color:#f2e8cf;font-size:19px;font-weight:bold;margin-top:8px;line-height:1.5}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+body.fp.ended #app{background:#0b0d12f2}
+.hero{position:relative;text-align:center;margin:4px 0 12px;padding:10px 8px 14px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#2a2030,#08090c 70%)}
+.hero canvas{width:190px;height:262px;display:block;margin:0 auto;filter:drop-shadow(0 0 24px #ffd9a055)}
+.hero .hname{color:#ffe9b0;font-size:14px;margin-top:4px;letter-spacing:1px}
+.hero .hmsg{color:#f2e8cf;font-size:19px;font-weight:bold;margin-top:8px;line-height:1.5}
+
+body.fp{overflow:hidden}
+body.fp #app{max-width:none;margin:0;padding:0}
+body.fp #cv{position:fixed;inset:0;width:100%;height:100%;max-height:none;min-height:0;display:block;touch-action:none;background:#000}
+#hud{position:fixed;top:0;left:0;right:0;padding:6px 10px 14px;pointer-events:none;z-index:6;background:linear-gradient(#000c,#0000)}
+#hud .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d8c58f}
+#hud #tm{font-size:19px;font-weight:bold;color:#e6c25f;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+#hud #tm.low{color:#ff6a5a}
+#rl{position:fixed;top:46px;left:0;right:0;text-align:center;color:#ffe9b0;font-size:14px;opacity:.7;pointer-events:none;z-index:6;transition:opacity .5s;text-shadow:0 1px 5px #000}
+#rc{position:fixed;top:70px;left:10px;background:#000000a8;border:1px solid #6a5a2a;color:#e6d9b8;border-radius:12px;padding:1px 9px;font-size:11px;z-index:6;pointer-events:none}
+#act{position:fixed;left:10px;right:10px;bottom:118px;z-index:7;text-align:center}
+#act button{width:100%;padding:13px;font-size:16px;box-shadow:0 4px 16px #000b}
+#pad{position:fixed;left:0;right:0;bottom:56px;z-index:7;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;direction:ltr;user-select:none;margin:0}
+.pd{width:58px;height:46px;font-size:20px;background:#ffffff1c;color:#fff;border:1px solid #ffffff33;border-radius:12px;touch-action:none;margin:0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;background:#0b0d12f2;border-top:1px solid #2a2f3a;max-width:none}
+#nav button{flex:0 0 auto;padding:8px 10px;font-size:12px;background:#2b3140;color:#ddd;margin:0}
+#nav button.on{background:#c9a24a;color:#1b1608}
+body.fp #sheet{top:0;bottom:52px;background:#0b0d12f7}
+body.fp #sheet .paper{max-width:560px;margin:8px auto}
+body.fp #sheet button{max-width:560px}
+body.fp.ended #app{background:#0b0d12f2}
+.hero{position:relative;text-align:center;margin:4px 0 12px;padding:10px 8px 14px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#2a2030,#08090c 70%)}
+.hero canvas{width:190px;height:262px;display:block;margin:0 auto;filter:drop-shadow(0 0 24px #ffd9a055)}
+.hero .hname{color:#ffe9b0;font-size:14px;margin-top:4px;letter-spacing:1px}
+.hero .hmsg{color:#f2e8cf;font-size:19px;font-weight:bold;margin-top:8px;line-height:1.5}
 </style></head><body><div id="app"></div>
 <script>
+'use strict';
+// ================== إعدادات Firebase (للعب الجماعي فقط) ==================
+// الإعدادات دي بتاعة مشروعك check-fe852 (Firestore). اللعب الفردي شغال من غير أي إعداد.
+// الأسهل: Realtime Database. املا databaseURL (ومعاه apiKey و projectId لو عايز).
+// بديل: Firestore. املا apiKey و projectId (واسيب databaseURL فاضي).
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD8Yewcm92LxoaiXWBP1SMqI3T6lO0vq2Y",
+  authDomain: "check-fe852.firebaseapp.com",
+  databaseURL: "",   // سيبه فاضي = Firestore. لو عايز Realtime Database حط هنا الرابط بتاعها
+  projectId: "check-fe852",
+  storageBucket: "check-fe852.firebasestorage.app",
+  messagingSenderId: "858901942259",
+  appId: "1:858901942259:web:a2c70781d78e1123170c86"
+};
+// ======================================================================
+
+
 'use strict';
 // ===== helpers =====
 const $=s=>document.querySelector(s);
@@ -118,7 +538,7 @@ function verify(cs){
  return true}
 
 // ===== game state =====
-var G=null,timer=null;
+
 const SRC=cs=>[...ROOMS.map(R=>({id:'cam_'+R.id,type:'cam',room:R.id,n:'كاميرا '+R.n})),{id:'door',type:'door',n:'حساس باب المكتب'},{id:'wit',type:'wit',n:'الجار عم سيد (شاهد من برة)'}];
 function rowsOf(cs,s){
  if(s.type==='cam')return[0,1,2,3].map(t=>({id:s.id+':'+t,src:s.id,room:s.room,t,names:cs.cam[s.room][t],text:`${s.n} | ${lab(t)}: `+(cs.cam[s.room][t].length?cs.cam[s.room][t].map(i=>cs.ppl[i].n).join('، '):'مفيش حد')}));
@@ -140,83 +560,9 @@ function chief(id,text){if(G.cf[id])return;G.cf[id]=1;G.chat.push({from:'c',text
 function caseNo(){return'ق-2026-'+String(1000+G.seed%9000)}
 
 // ===== actions =====
-var A={
- menu(){clearInterval(timer);G=null;draw()},
- start(o){
-  const lvl=o.lvl||3,seed=o.seed||Math.floor(Math.random()*900000)+1000;
-  const cs=gen(seed,lvl),L=LEVELS[lvl];
-  const players=o.players&&o.players.length>1?o.players:null;
-  G={cs,L,seed,lvl,name:o.name||'المحقق',players,cur:0,cover:false,timeLeft:L.limit,tab:'file',stm:[],evid:[],opened:{},qTot:0,qPer:{},book:[],flags:new Set(),contr:[],against:new Set(),fUsed:{},hint:0,chat:[],unread:0,cf:{},visited:{file:1},ca:'',cb:'',rep:{n:'',i:'',c:''},conf:false,ended:null,notes:''};
-  cs.ppl.forEach(p=>G.stm.push({id:'s'+G.stm.length,...cs.init[p.id],src:'الإفادة الأولية'}));
-  cs.sources=SRC(cs).map((s,i)=>({...s,owner:i%(players?players.length:1)}));
-  log(`فتحت القضية ${caseNo()} باسم ${G.name}`);
-  chief('start',`أهلاً يا ${G.name}. أنا اللواء حسام، رئيس المباحث. القضية دي على مكتبك: ${cs.it.n} ${cs.it.v} من المكتب في ${cs.occ}. معاك ${Math.round(L.limit/60)} دقيقة. ابدأ بالإفادات الأولية وبعدها استجوب بحساب، معاك 6 أسئلة بس.`);
-  clearInterval(timer);timer=setInterval(()=>A.adv(1),1000);draw()},
- adv(n){if(!G||G.ended)return;G.timeLeft-=n;const t=$('#tm');if(t){t.textContent=fmt(G.timeLeft);t.className=G.timeLeft<G.L.limit*.2?'low':''}
-  A.cheifTime();if(G.timeLeft<=0)A.finish('timeout')},
- cheifTime(){const L=G.L.limit,tl=G.timeLeft,b=G.unread;
-  if(tl<=L*.5)chief('half',`نص الوقت عدّى يا ${G.name}. محتاج منك تحديث دلوقتي: عندك مشتبه؟ ابعتلي اسمه من تبويب الرئيس.`);
-  if(tl<=L*.2)chief('late',`فاضل أقل من ${Math.ceil(tl/60)+1} دقيقة. الصحافة بدأت تسأل. عايز اسم المتهم في التقرير قبل ما الوقت يخلص.`);
-  if(tl<=L*.06)chief('last',`دقيقة وتتقفل القضية. اكتب التقرير حالاً.`);
-  if(G.unread!==b){const e=$('#cb');if(e)e.textContent=G.unread||''}},
- tab(t){if(G.cover)return;G.tab=t;if(!G.visited[t]){G.visited[t]=1;const m={sus:`وصلتني إنك بدأت الاستجواب. افتكر: 6 أسئلة بس، و3 لكل مشتبه. الشخصيات بتفرق: العصبي بينسى، الدقيق بيقول الوقت بالظبط، واللي يغيّر كلامه لو سألته تاني ممكن يكون بيكذب.`,evid:`الأدلة عندك دلوقتي. الكاميرات والحساس بيقولوا الحقيقة، لكن الشهادات لأ. الفحص الجنائي معاك منه 3 بس.`,contr:`دي أهم شاشة. اربط دليل بشهادة، ولو مفيش تناقض مؤكد مش هقبل اتهام. التخمين مش دليل.`,report:`قبل ما تقدّم التقرير: لازم يكون عندك تناقض مؤكد ضد المتهم. لما تكتب اسمه وتقفل القضية مفيش رجوع.`}[t];if(m)chief('t'+t,m)}
-  if(t==='chief')G.unread=0;draw()},
- flag(i){G.flags.has(i)?G.flags.delete(i):G.flags.add(i);log(G.flags.has(i)?`علّمت ${G.cs.ppl[i].n} كمشتبه فيه`:`شلت العلامة عن ${G.cs.ppl[i].n}`);draw()},
- sel(i){G.selSus=G.selSus===i?null:i;draw()},
- canAsk(i){return G.qTot<6&&(G.qPer[i]||0)<3},
- spend(i){G.qTot++;G.qPer[i]=(G.qPer[i]||0)+1;if(G.qTot===6)chief('qdone',`خلصت أسئلتك. اشتغل على الأدلة والتناقضات دلوقتي.`)},
- addSt(s,why){const o={id:'s'+G.stm.length,...s,src:why};G.stm.push(o);return o},
- q1(i,t){if(!A.canAsk(i))return;t=+t;const cs=G.cs,p=cs.ppl[i];A.spend(i);
-  const s=p.pers==='nervous'?{k:'forgot',who:i,t}:{k:'loc',who:i,t,room:cs.q1[i][t]};const o=A.addSt(s,'استجواب');
-  log(`سألت ${p.n}: كنت فين ${lab(t)}؟ رد: ${sText(cs,o)}`);draw()},
- q2(i){if(!A.canAsk(i)||G.qa&&G.qa[i+'o'])return;G.qa=G.qa||{};G.qa[i+'o']=1;const cs=G.cs,p=cs.ppl[i];A.spend(i);
-  const o=A.addSt(cs.obs[i],'استجواب');log(`سألت ${p.n}: شفت مين؟ رد: ${sText(cs,o)}`);draw()},
- q3(i){if(!A.canAsk(i)||G.qa&&G.qa[i+'r'])return;G.qa=G.qa||{};G.qa[i+'r']=1;const cs=G.cs,p=cs.ppl[i];A.spend(i);
-  const room=cs.liar.has(i)?cs.alt[i]:cs.init[i].room;const o=A.addSt({k:'loc',who:i,t:cs.S,room},'استجواب تاني');
-  log(`سألت ${p.n} تاني عن الفترة ${lab(cs.S)}. رد: ${sText(cs,o)}`+(cs.liar.has(i)?' (الرواية اتغيّرت)':''));draw()},
- open(id){const cs=G.cs,s=cs.sources.find(x=>x.id===id);if(G.opened[id])return;
-  if(G.players&&s.owner!==G.cur){toast('المصدر ده مع '+G.players[s.owner]);return}
-  G.opened[id]=1;G.timeLeft-=G.L.cost;rowsOf(cs,s).forEach(r=>G.evid.push({...r,owner:s.owner}));
-  log(`فتحت ${s.n} (-${G.L.cost} ثانية)`);chief('src',`وصلني إنك فتحت أول مصدر. ابعتلي تحديث بسيط: مين أقرب مشتبه عندك لحد دلوقتي؟`);
-  if(G.timeLeft<=0)return A.finish('timeout');draw()},
- vis(){return G.players?G.evid.filter(e=>e.owner===G.cur):G.evid},
- forensic(id){const f=G.cs.forensic.find(x=>x.id===id);if(G.fUsed[id])return;if(Object.keys(G.fUsed).length>=3){toast('استهلكت التحاليل التلاتة');return}
-  G.fUsed[id]=f.res();G.timeLeft-=60;log(`حلّلت "${f.n}": ${G.fUsed[id]}`);draw()},
- hintUse(){if(G.hint)return;G.hint=1;G.timeLeft-=300;const cs=G.cs;log('طلبت التلميح (-5 دقايق)');
-  G.hintText=`الكاميرات بتقول الحقيقة والشهادات ممكن تكذب. في الفترة ${lab(cs.S)} الحساس مقطوع، فاعرف مين بالظبط ظهر على كاميرا في الفترة دي ومين لأ. وبعدين دور على تناقض عنده.`;draw()},
- setC(w,v){G['c'+w]=v},
- check(){const cs=G.cs;const a=G.stm.find(s=>s.id===G.ca);if(!a||!G.cb)return toast('اختار شهادة ودليل');
-  const b=G.cb[0]==='e'?{ev:G.evid.find(e=>e.id===G.cb.slice(1))}:{st:G.stm.find(s=>s.id===G.cb.slice(1))};
-  const res=evalC(cs,a,b);const lbl=`${cs.ppl[a.who].n}: "${sText(cs,a)}" ↔ ${b.ev?b.ev.text:cs.ppl[b.st.who].n+': "'+sText(cs,b.st)+'"'}`;
-  G.contr.push({lbl,res:res.r,msg:res.m});
-  if(res.r==='contra'){G.against.add(a.who);if(b.st)G.against.add(a.who);log(`تناقض مؤكد: ${lbl}`);chief('firstC',`كويس. تناقض مؤكد. ابعتلي مين صاحبه من تبويب الرئيس وقوّي الملف.`)}
-  else{G.timeLeft-=20;log(`فحصت ارتباط بدون تناقض (-20 ث): ${lbl} → ${res.m}`)}
-  G.res=res;draw()},
- upd(){const v=$('#upd').value;if(v==='')return toast('اختار اسم');const i=+v,n=G.cs.ppl[i].n;log(`بعت للرئيس تحديث: أشك في ${n}`);
-  G.chat.push({from:'m',text:`تحديث: أشك في ${n}.`});
-  G.chat.push({from:'c',text:G.against.has(i)?`فهمت. عندك تناقض مؤكد ضد ${n}. كمّل وقوّي الملف وراجع الوقت.`:`${n}؟ ده شك من غير سند لحد دلوقتي. هاتلي تناقض مؤكد الأول والوقت بيجري.`});draw()},
- pass(){if(!G.players)return;G.cur=(G.cur+1)%G.players.length;G.cover=true;log('سلّمت الموبايل لـ '+G.players[G.cur]);draw()},
- ready(){G.cover=false;draw()},
- rep(k,v){G.rep[k]=v;G.conf=false},
- file(){const cs=G.cs,n=norm(G.rep.n);if(!n)return toast('اكتب اسم المتهم في التقرير');
-  const id=cs.ppl.findIndex(p=>norm(p.n)===n);if(id<0)return toast('الاسم مش من المشتبهين');
-  if(G.rep.i==='')return toast('اختار فترة السرقة');
-  if(cs.lvl>1&&G.rep.c==='')return toast('اختار مين غطّى على المتهم');
-  if(!G.against.has(id)){G.chat.push({from:'c',text:`مش هقبل اتهام ${cs.ppl[id].n} من غير تناقض مؤكد ضده. ارجع شاشة التناقض.`});G.unread++;draw();return toast('مفيش تناقض مؤكد ضد '+cs.ppl[id].n)}
-  if(!G.conf){G.conf=true;draw();return}
-  G.acc=id;A.finish('filed')},
- finish(kind){if(G.ended)return;clearInterval(timer);const cs=G.cs;let st='timeout',sc=0,fi=null;
-  if(kind==='filed'){const ok=G.acc===cs.c,ti=+G.rep.i===cs.S,cv=cs.lvl===1||(cs.f!==null&&+G.rep.c===cs.f);
-   fi={ok,ti,cv};st=ok?'solved':'escaped';
-   if(ok)sc=500+(ti?150:0)+(cv?150:0)+Math.min(5,G.against.size+G.contr.filter(x=>x.res==='contra').length)*20+Math.round(200*Math.max(0,G.timeLeft)/G.L.limit)-(G.hint?50:0)}
-  G.ended={st,sc,fi,taken:G.L.limit-Math.max(0,G.timeLeft)};
-  log(st==='solved'?'قفلت القضية: المتهم صح':st==='escaped'?'قفلت القضية: اتهمت الشخص الغلط والمتهم الحقيقي هرب':'الوقت خلص والقضية اتقفلت');
-  const ar=JSON.parse(localStorage.getItem('det_arch')||'[]');
-  ar.unshift({no:caseNo(),name:G.name,lvl:G.lvl,st,sc,time:G.ended.taken,d:new Date().toLocaleDateString('ar-EG'),culprit:st==='solved'?cs.ppl[cs.c].n:'—'});
-  localStorage.setItem('det_arch',JSON.stringify(ar.slice(0,100)));draw()}
-};
 function norm(s){return(s||'').trim().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ')}
 function evalC(cs,a,b){
+ if(!a||a.k==='say')return{r:'none',m:'الكلام العام ده مش دليل على حاجة'};
  if(a.k==='forgot')return{r:'none',m:'الشاهد ده قال إنه مش فاكر، مفيش ادعاء تفحصه.'};
  const subj=a.k==='loc'?a.who:a.y;
  if(b.ev){const e=b.ev;
@@ -250,7 +596,6 @@ function menuV(){const ar=stat(),sv=ar.filter(x=>x.st==='solved'),best=l=>{const
  <button style="width:100%" onclick="A.go()">افتح القضية</button>
  <div class="paper"><h3>الأرشيف</h3><p>قضايا محلولة: <b>${sv.length}</b> من ${ar.length} | أحسن وقت: مبتدئ ${best(1)} | محقق ${best(2)} | خبير ${best(3)}</p>
  ${ar.slice(0,12).map(x=>`<div class="row">${x.no} | ${x.name} | ${LEVELS[x.lvl].name} | <b class="${x.st==='solved'?'ok':'bad'}">${{solved:'اتحلّت',escaped:'المتهم هرب',timeout:'الوقت خلص'}[x.st]}</b> | نقاط ${x.sc} | ${fmt(x.time)} | ${x.d}</div>`).join('')||'<small>مفيش قضايا لسه.</small>'}</div>`}
-A.go=()=>{const n=$('#nm').value.trim()||'المحقق';localStorage.setItem('det_name',n);const pl=$('#pl').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,4);A.start({name:n,lvl:+$('#lv').value,seed:+$('#sd').value||0,players:pl})};
 function fileV(){const cs=G.cs,L=G.L;
  const sd=cs.seen,fd=cs.found;
  return`<div class="paper"><span class="stamp">قيد التحقيق</span><h3>ملف قضية ${caseNo()}</h3>
@@ -269,13 +614,13 @@ function susV(){const cs=G.cs;
   <button ${A.canAsk(p.id)?'':'disabled'} onclick="A.q1(${p.id},$('#q1t${p.id}').value)">كنت فين في الفترة دي؟</button><br>
   <button ${A.canAsk(p.id)&&!(G.qa&&G.qa[p.id+'o'])?'':'disabled'} onclick="A.q2(${p.id})">شفت مين؟</button>
   <button ${A.canAsk(p.id)&&!(G.qa&&G.qa[p.id+'r'])?'':'disabled'} onclick="A.q3(${p.id})">ثبّت أقوالك عن وقت السرقة</button></div>`:''}</div>`}).join('')}
-function evidV(){const cs=G.cs,vis=A.vis();
+function evidV(){const cs=G.cs,vis=G.evid;
  return`<div class="paper"><span class="stamp">أحراز</span><h3>أرشيف الأدلة</h3><small>كل مصدر بتفتحه بيخصم ${G.L.cost} ثانية.${G.players?' كل لاعب بيفتح مصادره بس.':''}</small>
  ${cs.sources.map((s,i)=>`<div class="row"><b>حرز A-${10+i}</b> ${s.n} ${G.opened[s.id]?'<span class="ok">(مفتوح)</span>':G.players&&s.owner!==G.cur?`<small>(مع ${G.players[s.owner]})</small>`:`<button onclick="A.open('${s.id}')">افتح</button>`}</div>`).join('')}</div>
  ${vis.length?`<div class="paper"><h3>السجلات</h3>${vis.map(e=>`<div class="row" data-id="${e.id}" data-room="${e.room}" data-t="${e.t}" data-names="${e.names===null?'null':e.names.join(',')}">${e.text}</div>`).join('')}</div>`:''}
  <div class="paper"><h3>المعمل الجنائي (متبقي ${3-Object.keys(G.fUsed).length} تحليل)</h3>
  ${cs.forensic.map(f=>`<div class="row">${f.n} ${G.fUsed[f.id]?`<div class="q">${G.fUsed[f.id]}</div>`:`<button class="g" onclick="A.forensic('${f.id}')">حلّل (-60 ث)</button>`}</div>`).join('')}</div>`}
-function contrV(){const cs=G.cs,sts=G.stm.filter(s=>s.k!=='forgot'),vis=A.vis();
+function contrV(){const cs=G.cs,sts=G.stm.filter(s=>s.k!=='forgot'),vis=G.evid;
  return`<div class="paper"><h3>شاشة التناقض</h3><small>اختار شهادة ودليل (أو شهادة تانية) واللعبة هتقولك فيه تناقض ولا لأ. فحص من غير تناقض بيخصم 20 ثانية.</small>
  <label>الشهادة</label><select id="ca" onchange="A.setC('a',this.value)"><option value="">-- اختار --</option>${sts.map(s=>`<option value="${s.id}" ${G.ca===s.id?'selected':''}>${cs.ppl[s.who].n}: ${sText(cs,s).slice(0,55)}</option>`).join('')}</select>
  <label>اربطها بـ</label><select id="cb2" onchange="A.setC('b',this.value)"><option value="">-- اختار --</option>${vis.map(e=>`<option value="e${e.id}" ${G.cb==='e'+e.id?'selected':''}>دليل: ${e.text.slice(0,60)}</option>`).join('')}${sts.map(s=>`<option value="s${s.id}" ${G.cb==='s'+s.id?'selected':''}>أقوال ${cs.ppl[s.who].n}: ${sText(cs,s).slice(0,45)}</option>`).join('')}</select>
@@ -294,21 +639,718 @@ function repV(){const cs=G.cs;
  ${cs.lvl>1?`<label>مين كذب عشان يغطي على المتهم؟</label><select id="rc" onchange="A.rep('c',this.value)"><option value="">-- اختار --</option>${cs.ppl.map(p=>`<option value="${p.id}" ${G.rep.c===String(p.id)?'selected':''}>${p.n}</option>`).join('')}</select>`:''}
  <p><small>تناقضات مؤكدة عندك ضد: ${[...G.against].map(i=>cs.ppl[i].n).join('، ')||'لسه ولا حد'}</small></p>
  <button class="${G.conf?'r':''}" style="width:100%" onclick="A.file()">${G.conf?'وقّع وأقفل القضية (نهائي، مفيش رجوع)':'جهّز التقرير'}</button></div>`}
-function endV(){const cs=G.cs,e=G.ended,c=cs.ppl[cs.c];
+function __endBody(){const cs=G.cs,e=G.ended,c=cs.ppl[cs.c];
  const msg={solved:`تمام يا ${G.name}. القضية اتحلّت. اللواء حسام مبسوط منك.`,escaped:`للأسف يا ${G.name}. اتهمت ${G.acc!==undefined?cs.ppl[G.acc].n:''} وده مش هو. المتهم الحقيقي هرب والقضية اتقفلت.`,timeout:`الوقت خلص من غير تقرير. القضية اتقفلت والمتهم هرب.`}[e.st];
  const cl=(i)=>cs.ppl[i].n;
- return`<div class="paper"><span class="stamp">${e.st==='solved'?'اتحلّت':'مقفولة'}</span><h2>${msg}</h2>
+ return`<div class="hero"><div class="spot"></div><canvas id="endcv" width="240" height="330"></canvas><div class="hname">${e.st==='solved'?'المتهم':(G.acc!==undefined?'اللي اتهمته':'—')}: ${e.st==='solved'?c.n:(G.acc!==undefined?cs.ppl[G.acc].n:'—')}</div><div class="hmsg">${e.st==='solved'?'القضية اتحلّت':e.st==='escaped'?'المتهم هرب':'الوقت خلص'}</div></div><div class="paper"><span class="stamp">${e.st==='solved'?'اتحلّت':'مقفولة'}</span><h2>${msg}</h2>
  <p>نقاط: <b>${e.sc}</b> | الوقت: <b>${fmt(e.taken)}</b> | ${caseNo()}</p>
  ${e.fi?`<p>المتهم: <b class="${e.fi.ok?'ok':'bad'}">${e.fi.ok?'صح':'غلط'}</b> | الفترة: <b class="${e.fi.ti?'ok':'bad'}">${e.fi.ti?'صح':'غلط'}</b> | اللي غطّى: <b class="${e.fi.cv?'ok':'bad'}">${e.fi.cv?'صح':'غلط'}</b></p>`:''}</div>
  <div class="paper"><h3>الحل بالتفصيل</h3>
  <p>السرقة حصلت في الفترة <b>${lab(cs.S)}</b>. السارق: <b>${cl(cs.c)}</b> (${c.role}). ${cl(cs.c)} قال إنه كان ${rp(cs.init[cs.c].room)}، لكن ${RN(cs.Lc)} كان فاضي في الفترة دي، وكاميرات البيت ما سجلتوش في أي أوضة. هو الوحيد اللي مظهرش على أي كاميرا. الدافع: ${cs.motive.c}.</p>
+ <div class="paper"><h3>سجل التحركات في البيت</h3><small>ده اللي اتسجل من تحركات المشتبهين وإنت في البيت:</small>
+ ${(typeof moveLog==='function'?moveLog():[]).map(x=>`<div class="row">${x}</div>`).join('')||'<small>مفيش تحركات مسجلة.</small>'}</div>
  <p>باقي المشتبهين ظهروا على الكاميرات في الفترة دي:<br>${cs.ppl.filter(p=>p.id!==cs.c).map(p=>`${p.n}: ${rp(cs.loc[p.id][cs.S])}`).join('<br>')}</p>
  ${cs.f!==null?`<p>الكداب اللي غطّى على السارق: <b>${cl(cs.f)}</b>. قال إن ${cl(cs.c)} كان معاه ${rp(cs.Lc)}، والكاميرا بتقول إن ${cl(cs.f)} كان ${rp(cs.loc[cs.f][cs.S])}. السبب: ${cs.motive.f}.</p>`:''}
  ${cs.g!==null?`<p>${cl(cs.g)} اتهم ${cl(cs.d)} إنه كان في المكتب، وده غلط لأن ${cl(cs.d)} ظهر ${rp(cs.loc[cs.d][cs.S])}. السبب: ${cs.motive.g}.</p>`:''}
  ${cs.k!==null?`<p>${cl(cs.k)} كذب في كل حاجة تقريباً، لكن كاميرا ${rp(cs.loc[cs.k][cs.S])} بتثبت مكانه الحقيقي. السبب: ${cs.motive.k}.</p>`:''}
  <p>${cl(cs.h)} دخل المكتب في الفترة ${lab(cs.v)} (قبل أو بعد السرقة) وده مش ليه علاقة.</p></div>
  <div class="paper"><h3>دفتر المحقق</h3>${G.book.map(b=>`<div class="row"><small>[${b.ts}]</small> ${b.t}</div>`).join('')}</div>
- <button style="width:100%" onclick="A.start({name:G.name,lvl:G.lvl,players:G.players})">قضية جديدة (نفس المستوى)</button>
+ <button style="width:100%" onclick="A.again()">قضية جديدة (نفس المستوى)</button>
  <button class="g" style="width:100%" onclick="A.menu()">القايمة والأرشيف</button>`}
-draw();
+
+// ===== multiplayer engine: shared state = replay of an ordered event log =====
+var G=null,RP=false,EV=[],MY='',PL={},V='menu',MSG={},LOB=null,CSC={};
+var NET={on:false,off:0,c:null,code:'',evSeen:-1,busy:0,err:'',host:false,meta:null};
+function now(){return Date.now()+(NET.off||0)}
+function elapsed(){return Math.max(0,Math.floor((now()-G.startAt)/1000))}
+function log(t){G.book.push({ts:fmt(G.el||0),t:(G.multi&&G.bn?'('+G.bn+') ':'')+t})}
+function say(m){G.curMsg=m}
+function chief(id,text){if(G.cf[id])return;G.cf[id]=1;G.chat.push({from:'c',text})}
+function caseNo(){return'ق-2026-'+String(1000+G.seed%9000)}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function getCase(seed,lvl){const k=seed+':'+lvl;if(!CSC[k]){const cs=gen(seed,lvl);cs.sources=SRC(cs);cs.objs=mkObjs(cs);
+  cs.locker=cs.c;const R=rr(cs.seed+4242);const lr=['kitchen','living','garden','garage'];
+  cs.lockRoom=lr[Math.floor(R()*lr.length)];cs.lockT0=100+Math.floor(R()*80);cs.lockDur=100;
+  cs.darkRoom=['study','living','kitchen','garden','garage'][Math.floor(R()*5)];cs.darkT0=Math.floor(cs.lockT0+cs.lockDur+70+R()*120);cs.darkDur=90;
+  CSC[k]=cs}return CSC[k]}
+function resetShared(){
+ const cs=G.cs;
+ Object.assign(G,{stm:[],evid:[],opened:{},qTot:0,qPer:{},qa:{},book:[],flags:new Set(),contr:[],against:new Set(),fUsed:{},hint:0,hintText:'',chat:[],cf:{},lastRes:{},pen:0,el:0,ended:null,prop:null,acc:undefined,curEv:'',by:null,bn:''});
+ cs.ppl.forEach(p=>G.stm.push({id:'i'+p.id,...cs.init[p.id],src:'الإفادة الأولية'}));
+ chief('start',`أهلاً يا ${G.name}. أنا اللواء حسام، رئيس المباحث. القضية دي على مكتبك: ${cs.it.n} ${cs.it.v} من المكتب في ${cs.occ}. معاك ${Math.round(G.L.limit/60)} دقيقة. اتمشّوا في البيت، استجوبوا المشتبهين وافحصوا الأدلة. معاكم 6 أسئلة بس للقضية كلها.`);
+}
+function rebuild(){
+ resetShared();RP=true;
+ const evs=EV.slice().sort((a,b)=>a.id<b.id?-1:1);
+ for(const ev of evs){G.by=ev.by;G.bn=ev.bn;G.el=ev.el||0;G.curEv=ev.id;G.curMsg=null;
+  try{if(M[ev.t])M[ev.t](...(ev.a||[]))}catch(e){console.error('ev',ev.t,e)}
+  MSG[ev.id]=G.curMsg}
+ RP=false;G.by=null;G.el=0;
+ if(G.timeLeft<=0&&!G.ended)M.finish('timeout');
+ G.res=G.lastRes[MY]||null;
+ if(G.ended&&!G.saved){G.saved=1;saveArch()}
+}
+function dispatch(t,a){
+ const id=String(Math.floor(now())).padStart(14,'0')+'-'+MY+'-'+(G.seq=(G.seq||0)+1);
+ const ev={id,t,a:a||[],by:MY,bn:G.name,el:elapsed()};
+ EV.push(ev);rebuild();
+ if(MSG[id])toast(MSG[id]);
+ if(NET.on)NET.send(ev);
+ drawAll();return id}
+function saveArch(){const cs=G.cs,e=G.ended;const ar=JSON.parse(localStorage.getItem('det_arch')||'[]');
+ ar.unshift({no:caseNo(),name:G.name+(G.multi?' + فريق':''),lvl:G.lvl,st:e.st,sc:e.sc,time:e.taken,d:new Date().toLocaleDateString('ar-EG'),culprit:e.st==='solved'?cs.ppl[cs.c].n:'—'});
+ localStorage.setItem('det_arch',JSON.stringify(ar.slice(0,100)))}
+function canAsk(i){return G.qTot<6&&(G.qPer[i]||0)<3}
+function spend(i){G.qTot++;G.qPer[i]=(G.qPer[i]||0)+1;if(G.qTot===6)chief('qdone','خلصتوا أسئلتكم. اشتغلوا على الأدلة والتناقضات دلوقتي.')}
+function addSt(s,why){const o={id:G.curEv+'.'+G.stm.length,...s,src:why+(G.multi&&G.bn?' ('+G.bn+')':'')};G.stm.push(o);return o}
+var M={
+ q1(i,t){if(!can('ask'))return say('دورك مش محقق: الاستجواب شغل المحقق.');if(!canAsk(i))return say('خلصت أسئلة المشتبه ده أو أسئلة القضية');const cs=G.cs,p=cs.ppl[i];spend(i);t=+t;
+  const s=p.pers==='nervous'?{k:'forgot',who:i,t}:{k:'loc',who:i,t,room:cs.q1[i][t]};const o=addSt(s,'استجواب');
+  log(`سألت ${p.n}: كنت فين ${lab(t)}؟ رد: ${sText(cs,o)}`)},
+ q2(i){if(!can('ask'))return say('دورك مش محقق: الاستجواب شغل المحقق.');if(!canAsk(i)||G.qa[i+'o'])return say('مينفعش');G.qa[i+'o']=1;const cs=G.cs,p=cs.ppl[i];spend(i);
+  const o=addSt(cs.obs[i],'استجواب');log(`سألت ${p.n}: شفت مين؟ رد: ${sText(cs,o)}`)},
+ q3(i){if(!can('ask'))return say('دورك مش محقق: الاستجواب شغل المحقق.');if(!canAsk(i)||G.qa[i+'r'])return say('مينفعش');G.qa[i+'r']=1;const cs=G.cs,p=cs.ppl[i];spend(i);
+  const room=cs.liar.has(i)?cs.alt[i]:cs.init[i].room;const o=addSt({k:'loc',who:i,t:cs.S,room},'استجواب تاني');
+  log(`سألت ${p.n} تاني عن الفترة ${lab(cs.S)}. رد: ${sText(cs,o)}`+(cs.liar.has(i)?' (الرواية اتغيّرت)':''))},
+ open(id){const cs=G.cs,s=cs.sources.find(x=>x.id===id);if(!s||G.opened[id])return;
+  if(String(id).indexOf('cam_')===0&&!can('cam'))return say('الكاميرات شغل المصوّر.');
+  if((id==='door'||id==='wit')&&!can('rec'))return say('الحساس وشهادة الجار شغل المحلل.');
+  G.opened[id]=1;G.timeLeft-=G.L.cost;rowsOf(cs,s).forEach(r=>G.evid.push(r));
+  log(`فتحت ${s.n} (-${G.L.cost} ثانية)`);chief('src','وصلني إنكم فتحتوا أول مصدر. ابعتولي تحديث بسيط: مين أقرب مشتبه عندكم؟')},
+ forensic(id){if(!can('forensic'))return say('التحاليل الجنائية شغل الطبيب الشرعي.');const f=G.cs.forensic.find(x=>x.id===id);if(!f||G.fUsed[id])return;if(Object.keys(G.fUsed).length>=3)return say('استهلكتوا التحاليل التلاتة');
+  G.fUsed[id]=f.res();G.timeLeft-=60;log(`حلّلت "${f.n}": ${G.fUsed[id]}`)},
+ hint(){if(G.hint)return;G.hint=1;G.timeLeft-=300;const cs=G.cs;log('طلبت التلميح (-5 دقايق)');
+  G.hintText=`الكاميرات بتقول الحقيقة والشهادات ممكن تكذب. في الفترة ${lab(cs.S)} الحساس مقطوع، فاعرفوا مين بالظبط ظهر على كاميرا في الفترة دي ومين لأ. وبعدين دوروا على تناقض عنده.`},
+ check(ca,cb){const cs=G.cs,a=G.stm.find(s=>s.id===ca);if(!a||!cb)return;
+  const b=cb[0]==='e'?{ev:G.evid.find(e=>e.id===cb.slice(1))}:{st:G.stm.find(s=>s.id===cb.slice(1))};if(!(b.ev||b.st))return say('الدليل لسه متفتحش');
+  const res=evalC(cs,a,b);const lbl=`${cs.ppl[a.who].n}: "${ansText(cs,a)}" ↔ ${b.ev?b.ev.text:cs.ppl[b.st.who].n+': "'+ansText(cs,b.st)+'"'}`;
+  G.contr.push({lbl,res:res.r,msg:res.m});
+  if(res.r==='contra'){G.against.add(a.who);log(`تناقض مؤكد: ${lbl}`);chief('firstC','كويس. تناقض مؤكد. ابعتولي مين صاحبه من تبويب الرئيس وقوّوا الملف.')}
+  else{G.timeLeft-=20;log(`فحصت ارتباط بدون تناقض (-20 ث): ${lbl} → ${res.m}`)}
+  G.lastRes[G.by]=res},
+ flag(i){G.flags.has(i)?G.flags.delete(i):G.flags.add(i);log(G.flags.has(i)?`علّمت ${G.cs.ppl[i].n} كمشتبه فيه`:`شلت العلامة عن ${G.cs.ppl[i].n}`)},
+ upd(i){const n=G.cs.ppl[i].n;log(`بعت للرئيس تحديث: أشك في ${n}`);G.chat.push({from:'m',text:`تحديث من ${G.bn}: أشك في ${n}.`});
+  G.chat.push({from:'c',text:G.against.has(i)?`فهمت. عندكم تناقض مؤكد ضد ${n}. كمّلوا وقوّوا الملف وراقبوا الوقت.`:`${n}؟ ده شك من غير سند لحد دلوقتي. هاتولي تناقض مؤكد الأول والوقت بيجري.`})},
+ visit(t){const m={sus:'وصلني إنكم بدأتوا الاستجواب. 6 أسئلة بس للقضية، و3 لكل مشتبه. الشخصيات بتفرق: العصبي بينسى، الدقيق بيقول الوقت بالظبط، واللي يغيّر كلامه لو سألتوه تاني ممكن يكون بيكذب.',evid:'الأدلة عندكم دلوقتي. الكاميرات والحساس بيقولوا الحقيقة، لكن الشهادات لأ. التحاليل الجنائية 3 بس.',contr:'دي أهم شاشة. اربطوا دليل بشهادة، ولو مفيش تناقض مؤكد مش هقبل اتهام.',report:'قبل التقرير: لازم تناقض مؤكد ضد المتهم، وكل أعضاء الفريق لازم يوافقوا. لما تتقفل القضية مفيش رجوع.'}[t];if(m)chief('t'+t,m)},
+ prop(id,ti,cv,typed){if(G.ended)return;const cs=G.cs;
+  if(!G.against.has(id))return(G.chat.push({from:'c',text:`مش هقبل اتهام ${cs.ppl[id].n} من غير تناقض مؤكد ضده. ارجعوا لشاشة التناقض.`}),say('مفيش تناقض مؤكد ضد '+cs.ppl[id].n));
+  G.prop={acc:id,ti:+ti,cv:cv===''||cv===undefined?null:+cv,by:G.by,bn:G.bn,votes:[G.by]};log(`اقترحت اتهام ${cs.ppl[id].n} (كتبت الاسم: ${typed})`)},
+ vote(){if(!G.prop||G.ended)return;if(!G.prop.votes.includes(G.by))G.prop.votes.push(G.by);log('وافقت على الاتهام')},
+ cancel(){if(G.prop&&!G.ended){log('الاتهام اتلغى');G.prop=null}},
+ sign(){if(!G.prop||G.ended)return;G.acc=G.prop.acc;M.finish('filed')},
+ finish(kind){if(G.ended)return;const cs=G.cs;let st='timeout',sc=0,fi=null;
+  const taken=Math.min(G.L.limit,(kind==='filed'?G.el:G.L.limit-Math.max(0,G.timeLeft))+(kind==='filed'?G.pen:0));
+  const left=Math.max(0,G.L.limit-taken);
+  if(kind==='filed'){const p=G.prop,ok=G.acc===cs.c,ti=p.ti===cs.S,cv=cs.lvl===1||(cs.f!==null&&p.cv===cs.f);
+   fi={ok,ti,cv};st=ok?'solved':'escaped';
+   if(ok)sc=500+(ti?150:0)+(cv?150:0)+Math.min(5,G.contr.filter(x=>x.res==='contra').length)*20+Math.round(200*left/G.L.limit)-(G.hint?50:0)}
+  G.ended={st,sc,fi,taken};
+  log(st==='solved'?'قفلنا القضية: المتهم صح':st==='escaped'?'قفلنا القضية: اتهمنا الشخص الغلط والمتهم الحقيقي هرب':'الوقت خلص والقضية اتقفلت')}
+};
+// ===== world =====
+var RM={study:{x:0,y:0,w:260,h:220,n:'المكتب',c:'#3a3050'},kitchen:{x:260,y:0,w:270,h:220,n:'المطبخ',c:'#35503f'},living:{x:530,y:0,w:270,h:220,n:'الصالة',c:'#4a3f33'},hall:{x:0,y:220,w:800,h:160,n:'الممر',c:'#2f3340'},garden:{x:0,y:380,w:400,h:220,n:'الجنينة',c:'#2d5a32'},garage:{x:400,y:380,w:400,h:220,n:'الجراج',c:'#3b3e45'}};
+var WALLS=[[0,0,800,6],[0,594,800,6],[0,0,6,600],[794,0,6,600],[0,217,110,6],[150,217,220,6],[410,217,220,6],[670,217,130,6],[0,377,180,6],[220,377,360,6],[620,377,180,6],[257,0,6,217],[527,0,6,217],[397,383,6,217]];
+function blocked(x,y,r){for(const w of WALLS){if(x>w[0]-r&&x<w[0]+w[2]+r&&y>w[1]-r&&y<w[1]+w[3]+r)return true}return x<r||y<r||x>800-r||y>600-r}
+function mkObjs(cs){const o=[];const cnt={};
+ cs.ppl.forEach(p=>{const room=cs.init[p.id].room,r=RM[room],k=cnt[room]=(cnt[room]||0);cnt[room]++;
+  o.push({id:'sus'+p.id,kind:'sus',ref:p.id,x:r.x+r.w*(0.22+0.28*(k%3)),y:r.y+r.h*(k<3?0.6:0.85),label:p.n,short:p.n[0]})});
+ ROOMS.forEach(R=>{const r=RM[R.id];o.push({id:'cam_'+R.id,kind:'src',ref:'cam_'+R.id,x:r.x+r.w/2,y:r.y+24,label:'كاميرا '+R.n})});
+ o.push({id:'door',kind:'src',ref:'door',x:130,y:236,label:'حساس باب المكتب'});
+ o.push({id:'wit',kind:'src',ref:'wit',x:755,y:300,label:'عم سيد (الجار)',short:'س'});
+ o.push({id:'f_fp',kind:'for',ref:'fp',x:250,y:170,label:'بصمات الخزنة'});o.push({id:'f_code',kind:'for',ref:'code',x:212,y:120,label:'قفل الخزنة'});
+ o.push({id:'f_shoe',kind:'for',ref:'shoe',x:120,y:430,label:'أثر حذاء في الجنينة'});o.push({id:'f_fab',kind:'for',ref:'fab',x:640,y:545,label:'خيط قماش في الجراج'});
+ return o}
+var ME={x:400,y:300,keys:{},seq:0,lastSend:0,sent:''};
+function nearest(){let b=null,bd=76;const a=ME.a||0,dx=Math.cos(a),dy=Math.sin(a);
+ for(const o of G.cs.objs){const P=opos(o);const rx=P.x-ME.x,ry=P.y-ME.y,d=Math.hypot(rx,ry);if(d>bd)continue;
+  if(d>18&&(rx*dx+ry*dy)/d<0.4)continue;if(d<bd){bd=d;b=o}}return b}
+function nearRef(kind,ref){const n=G?nearest():null;return !!n&&n.kind===kind&&n.ref===ref}
+function step(dt){if(!G||G.ended)return;dt=Math.min(dt,.08);const k=ME.keys,sp=98*dt;
+ const tn=2.35*dt;if(k.l)ME.a-=tn;if(k.r)ME.a+=tn;
+ const fw=(k.u?1:0)-(k.d?1:0);
+ if(fw){const nx=ME.x+Math.cos(ME.a)*sp*fw,ny=ME.y+Math.sin(ME.a)*sp*fw;
+  if(!blocked(nx,ME.y,9))ME.x=nx;if(!blocked(ME.x,ny,9))ME.y=ny;}
+ FP.update(dt);
+ const rr2=roomAt(ME.x,ME.y);if(ME.room!==rr2){ME.room=rr2;if(typeof A!=='undefined'&&A.roomFlash)A.roomFlash(rr2)}
+ for(const id in PL){const p=PL[id];if(id===MY||p.tx===undefined)continue;p.x+=(p.tx-p.x)*Math.min(1,dt*8);p.y+=(p.ty-p.y)*Math.min(1,dt*8)}}
+
+// ===== roles: every player sees part of the truth, findings are pooled =====
+var PROLES=[['inv','محقق','يستجوب المشتبهين'],['pho','مصوّر','يفتح الكاميرات'],['doc','طبيب شرعي','يعمل التحاليل الجنائية'],['ana','محلل','يقرا حساس الباب وشهادة الجار']];
+function roleName(r){const x=PROLES.find(y=>y[0]===r);return x?x[1]:r}
+function assignRoles(ids){const out={};const n=Math.max(1,ids.length);
+ ids.forEach((id,i)=>{const r=[];for(let k=i;k<4;k+=n)r.push(PROLES[k][0]);if(!r.length)r.push(PROLES[i%4][0]);out[id]=r});return out}
+function myRoles(){if(!G||!G.multi||!G.roles)return null;const id=(typeof RP!=="undefined"&&RP&&G.by)?G.by:MY;return G.roles[id]||null}
+function can(act){const r=myRoles();if(!r)return true;
+ const need=act==='ask'?'inv':act==='cam'?'pho':act==='forensic'?'doc':act==='rec'?'ana':null;
+ return !need||r.indexOf(need)>=0}
+function roleText(id){const r=G&&G.roles&&G.roles[id];return r?r.map(roleName).join(' + '):''}
+// ===== suspects that walk around the house on their own =====
+var DOORP={study:{x:130,y:224},kitchen:{x:390,y:224},living:{x:650,y:224},garden:{x:200,y:376},garage:{x:600,y:376}};
+function rr(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function anchorIn(r,R){const b=RM[r];const fx=[.3,.5,.7][Math.floor(R()*3)],fy=[.42,.6,.76][Math.floor(R()*3)];return{x:b.x+b.w*fx,y:b.y+b.h*fy}}
+function walkPath(a,b,pa,pb){if(a===b)return[pb];const da=DOORP[a],db=DOORP[b];return[da,{x:da.x,y:300},{x:db.x,y:300},db,pb]}
+function plen(p){let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);return d}
+function sch(cs,pid){cs.sch=cs.sch||{};const key='s'+pid;if(cs.sch[key])return cs.sch[key];
+ const R=rr(cs.seed+pid*977+11);const rooms=['study','kitchen','living','garden','garage'];
+ let room=cs.init[pid].room;if(!DOORP[room])room='living';
+ let p=anchorIn(room,R);const legs=[];let t=0;
+ for(let i=0;i<20;i++){const dw=34+R()*46;legs.push({t0:t,dur:dw,pts:[p],room});t+=dw;
+  let nr=rooms[Math.floor(R()*rooms.length)];if(nr===room)nr=rooms[(rooms.indexOf(room)+1)%5];
+  const pb=anchorIn(nr,R);const path=walkPath(room,nr,p,pb);const dur=Math.max(5,plen(path)/52);
+  legs.push({t0:t,dur,pts:path,room:'hall'});t+=dur;p=pb;room=nr}
+ const s={legs};
+ if(cs.locker===pid&&cs.lockRoom){const b=RM[cs.lockRoom];s.lock={t0:cs.lockT0,dur:cs.lockDur,pt:{x:b.x+b.w*.5,y:b.y+b.h*.55},room:cs.lockRoom}}
+ cs.sch[key]=s;return s}
+function legPos(leg,t){const f=Math.min(1,Math.max(0,(t-leg.t0)/Math.max(.001,leg.dur)));const p=leg.pts;
+ if(p.length===1)return{x:p[0].x,y:p[0].y};
+ const segs=[];let tot=0;
+ for(let i=1;i<p.length;i++){const d=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);segs.push(d);tot+=d}
+ let want=tot*f;
+ for(let i=0;i<segs.length;i++){if(want<=segs[i]||i===segs.length-1){const g=segs[i]?Math.min(1,want/segs[i]):0;return{x:p[i].x+(p[i+1].x-p[i].x)*g,y:p[i].y+(p[i+1].y-p[i].y)*g}}want-=segs[i]}
+ return{x:p[p.length-1].x,y:p[p.length-1].y}}
+function susAt(pid,t){const s=sch(G.cs,pid);
+ if(s.lock&&t>=s.lock.t0&&t<s.lock.t0+s.lock.dur)return{x:s.lock.pt.x,y:s.lock.pt.y,room:s.lock.room};
+ let leg=s.legs[s.legs.length-1];
+ for(const L of s.legs){if(t>=L.t0&&t<L.t0+L.dur){leg=L;break}}
+ const q=legPos(leg,t);q.room=leg.room;return q}
+function susRoom(pid){return susAt(pid,elapsed()).room}
+function opos(o){if(!G||o.kind!=='sus')return{x:o.x,y:o.y};return susAt(o.ref,RP?(G.el||0):elapsed())}
+function lockNow(){const cs=G&&G.cs;if(!cs||!cs.lockRoom)return null;const t=RP?(G.el||0):elapsed();
+ if(t>=cs.lockT0&&t<cs.lockT0+cs.lockDur)return{room:cs.lockRoom,pid:cs.locker,t0:cs.lockT0};return null}
+var DARK=null;
+function darkNow(){const cs=G&&G.cs;if(!cs||!cs.darkRoom)return null;const t=RP?(G.el||0):elapsed();
+ if(t>=cs.darkT0&&t<cs.darkT0+cs.darkDur)return{room:cs.darkRoom};return null}
+function moveLog(){const cs=G&&G.cs;if(!cs)return[];const out=[];
+ for(const p of cs.ppl){const s=sch(cs,p.id);
+  for(const L of s.legs){if(L.room!=='hall')out.push({t:Math.round(L.t0),room:L.room,n:p.n})}}
+ out.sort((a,b)=>a.t-b.t);const now=Math.max(1,elapsed());
+ return out.filter(x=>x.t<=now).slice(0,30).map(x=>fmt(x.t)+' — '+x.n+': '+RN(x.room))}
+// ===== free-form interrogation: parse what was asked, answer it =====
+function arNorm(s){return String(s||'').toLowerCase()
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+ .replace(/[^\w\u0600-\u06FF: ]/g,' ').replace(/\s+/g,' ').trim()}
+var ASKW={
+ saw:['شفت','شوفت','شاف','شاهدت','شوفتي','عينك','قابلت','شايف','حد كان معاك','مين كان موجود','مين موجود','مين شفت','مين قابلت'],
+ loc:['فين','وين','مكان','مكانك','كنت','تواجد','موجود','قعدت','جلست','رحت','نمت','وقف'],
+ what:['بتعمل','عملت','تعمل','مشغول','بتسوي','سويت','بتعمل ايه'],
+ accuse:['حرامي','سرقت','سارق','انت اللي','اخدت','خدت','خدته','اخدته','سرقه','اتهمك','انت عملت'],
+ about:['تعرف','علاقتك','بتعرف','مين بالنسبه','صاحبك','قريبك','مين ده'],
+ reask:['تاكد','متاكد','ثبت','كرر','راجع','نفس الكلام','قول تاني','اعد','تاني'],
+ why:['ليه','لماذا','ازاي','ازاى','سبب']
+};
+function hasW(n,arr){for(const w of arr)if(n.indexOf(w)>=0)return true;return false}
+function parseT(n){
+ let mins=null;
+ let m=n.match(/(\d{1,2})\s*:\s*(\d{1,2})/);
+ if(m)mins=(+m[1])*60+(+m[2]);
+ else{m=n.match(/(?:الساعه|ساعه)\s*(\d{1,2})(?:\s*و\s*(\d{1,2}))?/);if(m)mins=((+m[1])%24)*60+(m[2]?+m[2]:0)}
+ if(mins!=null){for(let t=0;t<4;t++){const a=T0+20*t,b=a+20;if(mins>=a-2&&mins<=b+2)return t}return -1}
+ if(/الفتره (ال)?اولي|الفتره 1|الاولي|الاول/.test(n))return 0;
+ if(/الفتره (ال)?تانيه|الفتره 2|التانيه|التاني/.test(n))return 1;
+ if(/الفتره (ال)?تالته|الفتره 3|التالته|التالت/.test(n))return 2;
+ if(/الفتره (ال)?رابعه|الفتره 4|الرابعه|الرابع/.test(n))return 3;
+ if(/وقت السرقه|ساعه السرقه|لحظه السرقه|وقت الحادثه/.test(n))return 'S';
+ return -2}
+function roomWord(id){return id==='study'?'المكتب':id==='hall'?'الممر':(ROOMS.find(r=>r.id===id)||{n:'البيت'}).n}
+function actLine(p,room){const f=p.g==='f';const v=r=>({study:f?'كنت قاعدة بصفي أوراق على المكتب':'كنت قاعد بصفي أوراق على المكتب',kitchen:'كنت بعمل حاجة سقعة في المطبخ',living:'كنت قاعد أتفرج على التلفزيون',hall:'كنت ماشي في الممر',garden:'كنت قاعد في الجنينة في الهوا',garage:'كنت بدور على حاجة في الجراج'})[r]||'كنت قاعد مستني';return v(room)}
+function deflect(p){return p.pers==='nervous'?'مش فاهم قصدك والله... أنا مش عارف أرد على ده.':
+ p.pers==='careful'?'السؤال ده ملوش علاقة باللي حصل. اسألني عن الوقت أو عن اللي شفته.':'ركّز في القضية يا باشا، السؤال ده مضيعة وقت.'}
+// build the answer statement for a question, deterministic from case + state
+function ansFor(cs,pid,n){
+ const p=cs.ppl[pid];
+ const t=parseT(n);
+ const saw=hasW(n,ASKW.saw),loc=hasW(n,ASKW.loc),what=hasW(n,ASKW.what),
+       acc=hasW(n,ASKW.accuse),ab=hasW(n,ASKW.about),re=hasW(n,ASKW.reask),why=hasW(n,ASKW.why);
+ if(acc&&!saw&&!loc){
+  const guilty=pid===cs.c;
+  return{st:null,txt:guilty?`إنت بتتهمني ليه؟ أنا ماليش دعوة بالحكاية دي. أنا كنت ${roomWord(cs.init[pid].room)} زي ما قلت.`
+   :`لا لا، أنا ماليش دعوة. اسأل اللي كان معايا وشوف بنفسك. أنا كنت ${roomWord(cs.init[pid].room)}.`}}
+ if(ab&&!saw&&!loc){
+  const other=cs.ppl.filter(q=>q.id!==pid)[0];
+  return{st:null,txt:`${other.n}؟ أعرفه من الحفلة بس، مش صاحبي أوي. ${p.pers==='careful'?'مفيش بينا أي كلام غير السلام.':'عادي يعني.'}`}}
+ if(saw){
+  const o=cs.obs[pid];const s={k:'obs',who:pid,t:o.t,y:o.y,room:o.room};if(o.cover)s.cover=1;
+  return{st:s,txt:sText(cs,s)}}
+ if(loc||re||t!==-2){
+  if(t===-1)return{st:null,txt:'الوقت ده مش في الحفلة أصلاً. أنا مش هقدر أقولك حاجة عنه.'}
+  if(t===-2&&!re)return{st:null,txt:deflect(p)};
+  const tt=t===-2?'S':t;
+  const key=pid+':'+tt;const before=(G.qaT&&G.qaT[key])||0;
+  let room;
+  if(tt==='S')room=(cs.liar.has(pid)&&before>0)?cs.alt[pid]:cs.init[pid].room;
+  else room=(cs.liar.has(pid)&&before>0)?cs.alt[pid]:cs.q1[pid][tt];
+  const s={k:'loc',who:pid,t:tt==='S'?cs.S:tt,room};
+  let txt=sText(cs,s);
+  if(before>0){
+   if(cs.liar.has(pid))txt=`لا لا، افتكرت دلوقتي... ${txt}`;
+   else txt=`زي ما قلت لك بالظبط. ${txt}`}
+  if(what&&tt!=='S')txt+=' '+actLine(p,room);
+  return{st:s,txt}}
+ if(what)return{st:null,txt:actLine(p,cs.init[pid].room)+'.'}
+ if(why)return{st:null,txt:p.pers==='nervous'?'مش عارف أقولك ليه... الدنيا كانت لخبطة.':'مفيش سبب. أنا كنت في مكاني ومحدش يقدر يقول غير كده.'}
+ return{st:null,txt:deflect(p)}}
+M.ask=function(pid,text){
+ if(!can('ask'))return say('دورك مش محقق: الاستجواب شغل المحقق.');
+ text=String(text||'').slice(0,160);if(!text.trim())return;
+ if(!canAsk(pid))return say('خلصت أسئلتك للقضية أو للمشتبه ده.');
+ const cs=G.cs,p=cs.ppl[pid];spend(pid);
+ const n=arNorm(text);const a=ansFor(cs,pid,n);
+ const key=pid+':'+(parseT(n)===-2?'S':parseT(n));G.qaT=G.qaT||{};G.qaT[key]=(G.qaT[key]||0)+1;
+ let o;
+ if(a.st){o=addSt(a.st,'سؤال: '+text)}
+ else{G.stm.push({id:G.curEv+'.'+G.stm.length,k:'say',who:pid,t:cs.S,src:'سؤال: '+text,txt:a.txt});o={id:G.curEv+'.'+G.stm.length}}
+ log(`سألت ${p.n}: "${text}" → ${a.txt}`);say(a.txt);return a.txt};
+function ansText(cs,s){if(s.k==='say')return s.txt;return sText(cs,s)}
+var FP={};
+
+// ===== first-person view: raycast walls, billboard sprites, no libraries =====
+var EYE=88,WALLH=152,PROJ=300;
+var SEGS=[],DOORS=[],FURN=[],SPR={},ZB=null,NB=0,HZP=0;
+var RPAL={
+ study:{w:'#6d5c82',f0:'#4d3f5c',f1:'#2c2434',c0:'#16121e',c1:'#2b2434',li:'#ffd9a0'},
+ kitchen:{w:'#7f9370',f0:'#5c5749',f1:'#302c26',c0:'#13161a',c1:'#272c2a',li:'#e8fff0'},
+ living:{w:'#8d7457',f0:'#6b5238',f1:'#33261c',c0:'#171310',c1:'#2b241d',li:'#ffd0a0'},
+ hall:{w:'#7c766a',f0:'#57503f',f1:'#2d2822',c0:'#15130f',c1:'#28241e',li:'#ffe6c0'},
+ garden:{w:'#3f5a3a',f0:'#385a32',f1:'#1b2c13',c0:'#0c1424',c1:'#1d2a3a',li:'#a8d8ff'},
+ garage:{w:'#6a6a70',f0:'#46464b',f1:'#242428',c0:'#121216',c1:'#22222a',li:'#cfe0ff'},
+ ext:{w:'#4a4238',f0:'#33302a',f1:'#1a1814',c0:'#0e0d0b',c1:'#1e1c18',li:'#ffe6c0'}
+};
+function hex2rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function sh(rgb,k){return'rgb('+Math.min(255,rgb[0]*k|0)+','+Math.min(255,rgb[1]*k|0)+','+Math.min(255,rgb[2]*k|0)+')'}
+function spr(key,w,h,draw){if(SPR[key])return SPR[key];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);SPR[key]=c;return c}
+// ---------- sprites ----------
+function personSprite(col,skin,hair){return spr('p'+col+skin+hair,144,300,(x,w,h)=>{x.scale(2,2);w=72;h=150;
+ x.fillStyle='#23262e';x.fillRect(w*.31,h*.60,w*.13,h*.35);x.fillRect(w*.56,h*.60,w*.13,h*.35);
+ x.fillStyle='#141414';x.fillRect(w*.26,h*.94,w*.21,h*.06);x.fillRect(w*.53,h*.94,w*.21,h*.06);
+ x.fillStyle=col;x.beginPath();x.moveTo(w*.22,h*.61);x.lineTo(w*.27,h*.27);x.lineTo(w*.73,h*.27);x.lineTo(w*.78,h*.61);x.closePath();x.fill();
+ x.fillStyle=col;x.fillRect(w*.13,h*.29,w*.11,h*.29);x.fillRect(w*.76,h*.29,w*.11,h*.29);
+ x.fillStyle=skin;x.fillRect(w*.13,h*.56,w*.11,h*.06);x.fillRect(w*.76,h*.56,w*.11,h*.06);
+ x.fillStyle='#00000018';x.fillRect(w*.44,h*.27,w*.12,h*.35);
+ x.fillStyle=skin;x.fillRect(w*.45,h*.21,w*.10,h*.07);
+ x.beginPath();x.ellipse(w*.5,h*.145,w*.145,h*.10,0,0,7);x.fill();
+ x.fillStyle=hair;x.beginPath();x.ellipse(w*.5,h*.118,w*.152,h*.078,0,Math.PI,0);x.fill();
+ x.fillStyle='#1b1b1b';x.fillRect(w*.44,h*.14,w*.032,h*.019);x.fillRect(w*.525,h*.14,w*.032,h*.019);
+ x.fillStyle='#00000022';x.beginPath();x.ellipse(w*.5,h*.163,w*.05,h*.012,0,0,7);x.fill();
+})}
+var FK={desk:{w:84,h:44},chair:{w:38,h:52},shelf:{w:74,h:112},safe:{w:46,h:46},sofa:{w:116,h:48},
+ tv:{w:72,h:44},table:{w:84,h:38},plant:{w:44,h:74},bed:{w:112,h:58},counter:{w:118,h:52},
+ fridge:{w:54,h:104},car:{w:156,h:72},box:{w:42,h:42},bench:{w:84,h:36},tree:{w:96,h:154},lamp:{w:34,h:124},
+ doorframe:{w:60,h:150}};
+function furnSprite(k){return spr('f'+k,132,170,(x,w,h)=>{
+ const R=(a,b,c,d,f)=>{x.fillStyle=f;x.fillRect(a*w,b*h,c*w,d*h)};
+ if(k==='desk'){R(.06,.30,.88,.10,'#7a5632');R(.10,.40,.07,.56,'#5a3d22');R(.83,.40,.07,.56,'#5a3d22');R(.16,.40,.66,.10,'#4a3220');R(.20,.62,.60,.22,'#3a2718')}
+ else if(k==='chair'){R(.28,.34,.44,.10,'#6a4a2a');R(.28,.20,.44,.16,'#5a3d22');R(.32,.44,.06,.52,'#3a2718');R(.62,.44,.06,.52,'#3a2718')}
+ else if(k==='shelf'){R(.10,.04,.80,.94,'#4a3320');R(.14,.10,.72,.80,'#2a1d12');
+  for(let i=0;i<4;i++)R(.12,.14+i*.20,.76,.05,'#6a4a2a');
+  for(let i=0;i<5;i++){x.fillStyle=['#8a3a2a','#2a4a6a','#6a6a2a','#5a2a5a','#2a5a4a'][i];x.fillRect(w*(.18+i*.14),h*(.19+((i%3)*.20)),w*.08,h*.14)}}
+ else if(k==='safe'){R(.10,.10,.80,.80,'#3a3b42');R(.16,.16,.68,.68,'#2a2b31');x.fillStyle='#c9a24a';x.beginPath();x.arc(w*.5,h*.5,w*.13,0,7);x.fill();x.fillStyle='#2a2b31';x.beginPath();x.arc(w*.5,h*.5,w*.06,0,7);x.fill()}
+ else if(k==='sofa'){R(.04,.16,.92,.44,'#5a3a3a');R(.04,.52,.92,.26,'#6a4646');R(.02,.30,.10,.52,'#4a2e2e');R(.88,.30,.10,.52,'#4a2e2e');R(.06,.78,.06,.20,'#2a1a1a');R(.88,.78,.06,.20,'#2a1a1a')}
+ else if(k==='tv'){R(.06,.10,.88,.62,'#0d0d10');R(.10,.14,.80,.50,'#1b2430');R(.42,.72,.16,.10,'#2a2a2e');R(.30,.82,.40,.08,'#1a1a1e')}
+ else if(k==='table'){R(.04,.26,.92,.12,'#6a4a2a');R(.10,.38,.06,.58,'#4a3220');R(.84,.38,.06,.58,'#4a3220');R(.18,.38,.64,.08,'#3a2718')}
+ else if(k==='plant'){R(.36,.62,.28,.34,'#7a4a2a');x.fillStyle='#2f7a3a';for(let i=0;i<7;i++){x.beginPath();x.ellipse(w*(.5+Math.cos(i)*.24),h*(.40+Math.sin(i)*.20),w*.14,h*.13,i,0,7);x.fill()}}
+ else if(k==='bed'){R(.04,.40,.92,.50,'#3a4a6a');R(.04,.34,.92,.10,'#8a9ab0');R(.08,.20,.34,.16,'#d8d8d0');R(.04,.88,.06,.12,'#22262e');R(.88,.88,.06,.12,'#22262e')}
+ else if(k==='counter'){R(.04,.40,.92,.50,'#4a4a4a');R(.02,.36,.96,.08,'#8a8a8a');R(.10,.90,.06,.10,'#222');R(.84,.90,.06,.10,'#222')}
+ else if(k==='fridge'){R(.16,.02,.68,.94,'#c8ccd0');R(.22,.08,.56,.40,'#b0b6ba');R(.22,.52,.56,.40,'#b0b6ba');R(.70,.20,.05,.12,'#888')}
+ else if(k==='car'){R(.02,.34,.96,.40,'#7a2a2a');R(.20,.16,.56,.24,'#5a1e1e');R(.24,.20,.48,.18,'#8fb0c0');x.fillStyle='#111';x.beginPath();x.arc(w*.24,h*.76,w*.11,0,7);x.fill();x.beginPath();x.arc(w*.76,h*.76,w*.11,0,7);x.fill();R(.02,.44,.06,.06,'#ffd54f');R(.92,.44,.06,.06,'#ffd54f')}
+ else if(k==='box'){R(.10,.16,.80,.78,'#8a6a3a');R(.10,.16,.80,.10,'#a07c46');R(.46,.16,.08,.78,'#6a4a24')}
+ else if(k==='bench'){R(.04,.36,.92,.14,'#4a3a22');R(.08,.50,.06,.46,'#3a2a18');R(.86,.50,.06,.46,'#3a2a18');R(.04,.22,.92,.10,'#5a4a2a')}
+ else if(k==='tree'){R(.42,.52,.16,.46,'#3a2a18');x.fillStyle='#2f5a2a';for(let i=0;i<9;i++){x.beginPath();x.ellipse(w*(.5+Math.cos(i*1.3)*.26),h*(.30+Math.sin(i*1.3)*.18),w*.22,h*.16,i,0,7);x.fill()}}
+ else if(k==='lamp'){R(.44,.10,.12,.86,'#3a3a3e');R(.30,.02,.40,.10,'#e8d8a0');x.fillStyle='#ffe9b0';x.globalAlpha=.25;x.beginPath();x.arc(w*.5,h*.12,w*.30,0,7);x.fill();x.globalAlpha=1}
+ else{R(.08,.10,.84,.84,'#555')}
+})}
+// ---------- geometry ----------
+function fpInit(){
+ SEGS=[[0,0,800,0,'ext'],[800,0,800,600,'ext'],[800,600,0,600,'ext'],[0,600,0,0,'ext'],
+  [0,220,110,220,'study'],[150,220,370,220,'kitchen'],[410,220,630,220,'living'],[670,220,800,220,'living'],
+  [260,0,260,220,'study'],[530,0,530,220,'kitchen'],
+  [0,380,180,380,'garden'],[220,380,580,380,'garage'],[620,380,800,380,'garage'],
+  [400,380,400,600,'garden']];
+ DOORS=[{x1:110,y1:220,x2:150,y2:220,room:'study',open:0,tgt:0},
+  {x1:370,y1:220,x2:410,y2:220,room:'kitchen',open:0,tgt:0},
+  {x1:630,y1:220,x2:670,y2:220,room:'living',open:0,tgt:0},
+  {x1:180,y1:380,x2:220,y2:380,room:'garden',open:0,tgt:0},
+  {x1:580,y1:380,x2:620,y2:380,room:'garage',open:0,tgt:0}];
+ FURN=[
+  {k:'desk',x:70,y:60,r:34},{k:'chair',x:70,y:112,r:16},{k:'shelf',x:222,y:52,r:30},{k:'safe',x:232,y:150,r:20},{k:'lamp',x:20,y:40,r:8},
+  {k:'counter',x:300,y:34,r:40},{k:'fridge',x:490,y:36,r:22},{k:'table',x:350,y:150,r:34},{k:'chair',x:350,y:196,r:16},
+  {k:'sofa',x:580,y:60,r:46},{k:'tv',x:700,y:34,r:26},{k:'table',x:660,y:150,r:30},{k:'plant',x:770,y:190,r:16},
+  {k:'plant',x:40,y:250,r:14},{k:'table',x:700,y:250,r:26},
+  {k:'tree',x:70,y:470,r:30},{k:'bench',x:250,y:440,r:26},{k:'plant',x:350,y:560,r:16},
+  {k:'car',x:560,y:470,r:52},{k:'shelf',x:430,y:560,r:30},{k:'box',x:700,y:560,r:16},{k:'box',x:740,y:520,r:14}];
+}
+function roomAt(x,y){for(const k in RM){const b=RM[k];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)return k}return 'hall'}
+function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1;const L=dx*dx+dy*dy;let t=L?((px-x1)*dx+(py-y1)*dy)/L:0;t=Math.max(0,Math.min(1,t));const cx=x1+dx*t,cy=y1+dy*t;return Math.hypot(px-cx,py-cy)}
+function doorLeaf(d){const lx=d.x1+(d.x2-d.x1)*(1-d.open),ly=d.y1+(d.y2-d.y1)*(1-d.open);return[d.x1,d.y1,lx,ly]}
+function blocked(x,y,r){
+ for(const s of SEGS)if(segDist(x,y,s[0],s[1],s[2],s[3])<r)return true;
+ for(const d of DOORS){const L=doorLeaf(d);if(d.open<0.92&&segDist(x,y,L[0],L[1],L[2],L[3])<r)return true}
+ for(const f of FURN){if(f.r&&Math.hypot(x-f.x,y-f.y)<f.r*0.62+r)return true}
+ return x<r||y<r||x>800-r||y>600-r}
+// ---------- doors ----------
+FP.doorNear=function(x,y){for(const d of DOORS){const cx=(d.x1+d.x2)/2,cy=(d.y1+d.y2)/2;if(Math.hypot(x-cx,y-cy)<64)return d}return null}
+FP.update=function(dt){
+ const t=Date.now()/1000;
+ for(const d of DOORS){
+  let near=Math.hypot(ME.x-(d.x1+d.x2)/2,ME.y-(d.y1+d.y2)/2)<70;
+  if(!near&&G&&G.cs)for(const p of G.cs.ppl){const P=susAt(p.id,elapsed());if(Math.hypot(P.x-(d.x1+d.x2)/2,P.y-(d.y1+d.y2)/2)<60){near=true;break}}
+  d.tgt=near&&!d.locked?1:0;
+  const sp=(d.open<d.tgt?2.2:1.6)*dt;
+  if(d.open<d.tgt)d.open=Math.min(d.tgt,d.open+sp);else if(d.open>d.tgt)d.open=Math.max(d.tgt,d.open-sp);
+ }
+ if(typeof SFX!=='undefined')SFX.tick(dt);
+}
+// ---------- sprites list ----------
+function objSprite(o){
+ if(o.kind==='sus'){const p=G.cs.ppl[o.ref];return{img:personSprite(p.col,p.skin||'#c99a6a',p.hair||'#2a1a10'),w:42,h:88,base:0}}
+ if(o.id==='wit')return{img:personSprite('#5a6a8a','#c99a6a','#8a8a8a'),w:44,h:88,base:0}
+ if(o.kind==='cam')return{img:spr('cam',64,40,(x,w,h)=>{x.fillStyle='#d8d8dc';x.beginPath();x.moveTo(w*.1,h*.3);x.lineTo(w*.9,h*.1);x.lineTo(w*.9,h*.7);x.lineTo(w*.1,h*.9);x.closePath();x.fill();x.fillStyle='#111';x.beginPath();x.arc(w*.8,h*.4,w*.14,0,7);x.fill();x.fillStyle='#ff4444';x.beginPath();x.arc(w*.2,h*.3,w*.06,0,7);x.fill()}),w:20,h:13,base:112}
+ if(o.kind==='for')return{img:spr('for',64,64,(x,w,h)=>{x.fillStyle='#c9a24a';x.globalAlpha=.5;x.beginPath();x.arc(w*.5,h*.5,w*.46,0,7);x.fill();x.globalAlpha=1;x.strokeStyle='#ffe08a';x.lineWidth=4;x.beginPath();x.arc(w*.5,h*.5,w*.36,0,7);x.stroke();x.fillStyle='#ffe08a';x.beginPath();x.arc(w*.5,h*.5,w*.16,0,7);x.fill()}),w:16,h:16,base:2}
+ return{img:spr('src',64,40,(x,w,h)=>{x.fillStyle='#2b3140';x.fillRect(w*.15,h*.2,w*.7,h*.6);x.fillStyle='#4cd98a';x.beginPath();x.arc(w*.5,h*.5,w*.18,0,7);x.fill()}),w:14,h:12,base:96}
+}
+// ---------- render ----------
+FP.render=function(cv){
+ if(!G)return;
+ if(!SEGS.length)fpInit();
+ const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+ if(!W||!H)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ PROJ=(W/2)/Math.tan(0.61);
+ HZP=H/2+(ME.pitch||0);
+ const room=roomAt(ME.x,ME.y),pal=RPAL[room]||RPAL.hall;
+ // ceiling + floor
+ const dk0=(typeof DARK!=='undefined'&&DARK&&DARK[room])?0.26:1;
+ const cg=x.createLinearGradient(0,0,0,Math.max(1,HZP));cg.addColorStop(0,sh(hex2rgb(pal.c0),dk0));cg.addColorStop(1,sh(hex2rgb(pal.c1),dk0));
+ x.fillStyle=cg;x.fillRect(0,0,W,Math.max(0,HZP));
+ const fg=x.createLinearGradient(0,HZP,0,H);fg.addColorStop(0,sh(hex2rgb(pal.f1),dk0));fg.addColorStop(1,sh(hex2rgb(pal.f0),dk0));
+ x.fillStyle=fg;x.fillRect(0,Math.max(0,HZP),W,H-Math.max(0,HZP));
+ // lights glow on ceiling
+ x.save();x.globalAlpha=.22;const lg=x.createRadialGradient(W/2,HZP-H*.28,10,W/2,HZP-H*.28,W*.9);
+ lg.addColorStop(0,pal.li);lg.addColorStop(1,'#00000000');x.fillStyle=lg;x.fillRect(0,0,W,H);x.restore();
+ const a=ME.a||0,dirx=Math.cos(a),diry=Math.sin(a),t=Math.tan(0.61);
+ const px=-diry*t,py=dirx*t;
+ NB=Math.min(260,Math.max(120,Math.round(W/2)));
+ if(!ZB||ZB.length<NB)ZB=new Float32Array(NB);
+ const cw=W/NB;
+ const darks=typeof DARK!=='undefined'&&DARK?DARK:null;
+ for(let i=0;i<NB;i++){
+  const cam=2*(i+0.5)/NB-1;
+  const rx=dirx+px*cam,ry=diry+py*cam;
+  let best=1e9,mat=null,bu=0,bl=0;
+  for(let k=0;k<SEGS.length;k++){
+   const s=SEGS[k];const ddx=s[2]-s[0],ddy=s[3]-s[1];
+   const den=rx*ddy-ry*ddx;if(Math.abs(den)<1e-9)continue;
+   const tt=((s[0]-ME.x)*ddy-(s[1]-ME.y)*ddx)/den;
+   if(tt<=0.4)continue;
+   const uu=((s[0]-ME.x)*ry-(s[1]-ME.y)*rx)/den;
+   if(uu<0||uu>1)continue;
+   const dep=tt*(rx*dirx+ry*diry);
+   if(dep<best){best=dep;mat=s[4];bu=uu;bl=Math.hypot(ddx,ddy)}
+  }
+  for(const d of DOORS){
+   if(d.open>=0.94)continue;
+   const L=doorLeaf(d);const ddx=L[2]-L[0],ddy=L[3]-L[1];
+   const den=rx*ddy-ry*ddx;if(Math.abs(den)<1e-9)continue;
+   const tt=((L[0]-ME.x)*ddy-(L[1]-ME.y)*ddx)/den;
+   if(tt<=0.4)continue;
+   const uu=((L[0]-ME.x)*ry-(L[1]-ME.y)*rx)/den;
+   if(uu<0||uu>1)continue;
+   const dep=tt*(rx*dirx+ry*diry);
+   if(dep<best){best=dep;mat='door';bu=uu;bl=Math.hypot(ddx,ddy)}
+  }
+  ZB[i]=best;
+  if(!mat)continue;
+  const sc=PROJ/best;
+  const top=HZP-(WALLH-EYE)*sc,bot=HZP+EYE*sc;
+  let k=Math.min(1.05,1.25-best/760);k=Math.max(.13,k);
+  if(darks&&darks[room])k*=0.28;
+  const pal2=RPAL[mat]||RPAL.ext;
+  let base=mat==='door'?[138,90,42]:hex2rgb(pal2.w);
+  const panel=Math.floor(bu*bl/26)%2===0?1:0.9;
+  x.fillStyle=sh(base,k*(panel));
+  x.fillRect(i*cw,top,cw+1,bot-top);
+  // baseboard
+  x.fillStyle=sh(base,k*0.55);x.fillRect(i*cw,bot-12*sc,cw+1,12*sc);
+  // picture rail
+  x.fillStyle=sh(base,k*0.78);x.fillRect(i*cw,top+(WALLH-112)*sc,cw+1,Math.max(1,2*sc));
+  if(mat==='door'){x.fillStyle=sh(base,k*0.7);x.fillRect(i*cw,top+(WALLH-100)*sc,cw+1,Math.max(1,2*sc));x.fillStyle=sh(base,k*0.7);x.fillRect(i*cw,top+(WALLH-50)*sc,cw+1,Math.max(1,2*sc))}
+ }
+ // ---- sprites ----
+ const list=[];
+ for(const o of G.cs.objs){const P=opos(o);const rx=P.x-ME.x,ry=P.y-ME.y;const cz=rx*dirx+ry*diry;if(cz<26)continue;const cxs=-rx*diry+ry*dirx;
+  const sp=objSprite(o);list.push({o,sp,cz,cxs})}
+ for(const f of FURN){const rx=f.x-ME.x,ry=f.y-ME.y;const cz=rx*dirx+ry*diry;if(cz<26)continue;const cxs=-rx*diry+ry*dirx;
+  const spec=FK[f.k]||FK.box;list.push({f,sp:{img:furnSprite(f.k),w:spec.w,h:spec.h,base:0},cz,cxs})}
+ list.sort((p,q)=>q.cz-p.cz);
+ for(const it of list){
+  const {sp,cz,cxs}=it;
+  const sxc=W/2+(cxs/cz)*PROJ;const sc=PROJ/cz;
+  const w=sp.w*sc,h=sp.h*sc;const yb=HZP+(EYE-sp.base)*sc,yt=yb-h;
+  if(sxc<-w||sxc>W+w)continue;
+  const ci=Math.max(0,Math.min(NB-1,Math.floor(sxc/cw)));
+  if(ZB[ci]<cz-2)continue;
+  x.save();x.globalAlpha=1;
+  x.drawImage(sp.img,sxc-w/2,yt,w,h);x.restore();
+  if(it.o&&it.cz<150){ // label when close
+   x.save();x.font='bold 12px Tahoma';x.textAlign='center';x.fillStyle='#ffe9b0';
+   x.fillText(it.o.label,sxc,yt-6);x.restore()}
+ }
+ // vignette
+ x.save();const vg=x.createRadialGradient(W/2,H/2,H*0.25,W/2,H/2,H*0.78);
+ vg.addColorStop(0,'#00000000');vg.addColorStop(1,'#00000099');x.fillStyle=vg;x.fillRect(0,0,W,H);x.restore();
+};
+// ---------- sound (no assets) ----------
+var SFX={ctx:null,on:true,stepd:0,
+ init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();
+  this.master=this.ctx.createGain();this.master.gain.value=.5;this.master.connect(this.ctx.destination);
+  const b=this.ctx.createBuffer(1,this.ctx.sampleRate*1.2,this.ctx.sampleRate);const d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=b;
+  const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sine';o.frequency.value=52;g.gain.value=.06;
+  o.connect(g);g.connect(this.master);o.start();this.drone=g;
+ }catch(e){}},
+ tick(dt){if(!this.ctx||!this.on||!G)return;this.stepd+=dt;
+  if(ME.keys&&(ME.keys.u||ME.keys.d)&&this.stepd>.52){this.stepd=0;this.step()}
+  if(this.drone){const t=this.ctx.currentTime;this.drone.gain.setTargetAtTime(.055,.0+t,.4)}},
+ step(){if(!this.ctx)return;const c=this.ctx,s=c.createBufferSource();s.buffer=this.nb;
+  const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const g=c.createGain();
+  g.gain.setValueAtTime(.14,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.14);
+  s.connect(f);f.connect(g);g.connect(this.master);s.start();s.stop(c.currentTime+.16)},
+ door(){if(!this.ctx||!this.on)return;const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(120,c.currentTime);o.frequency.exponentialRampToValueAtTime(70,c.currentTime+.35);
+  g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);
+  o.connect(g);g.connect(this.master);o.start();o.stop(c.currentTime+.42)},
+ blip(f,d){if(!this.ctx||!this.on)return;const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(this.master);o.start();o.stop(c.currentTime+d+.02)},
+ win(){if(!this.ctx)return;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.blip(f,.35),i*140))},
+ lose(){if(!this.ctx)return;[330,262,196].forEach((f,i)=>setTimeout(()=>this.blip(f,.5),i*180))}
+};
+try{fpInit()}catch(e){console.error("fpInit",e)}
+
+// ===== network layer: Realtime Database or Firestore over plain REST (no SDK) =====
+function netCfg(){const c=window.FIREBASE_CONFIG||{};
+ if(c.databaseURL&&c.mode!=='firestore')return{mode:'rtdb',base:String(c.databaseURL).replace(/\/+$/,'')};
+ if(c.projectId&&c.apiKey)return{mode:'firestore',key:c.apiKey,base:(c.firestoreHost||'https://firestore.googleapis.com')+'/v1/projects/'+c.projectId+'/databases/(default)/documents'};
+ return null}
+const SV={'.sv':'timestamp'};
+var D={
+ async rt(m,p,b){const r=await fetch(NET.c.base+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error('http '+r.status);return r.json()},
+ async fsq(m,p,b){const u=NET.c.base+p+(p.includes('?')?'&':'?')+'key='+encodeURIComponent(NET.c.key);
+  const r=await fetch(u,b===undefined?{method:m}:{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(b)}}})});
+  if(r.status===404)return null;if(!r.ok)throw new Error('http '+r.status);return r.json()},
+ dec(d){return JSON.parse(d.fields.j.stringValue)},
+ async getMeta(c){if(NET.c.mode==='rtdb')return D.rt('GET','/rooms/'+c+'/meta');const d=await D.fsq('GET','/rooms/'+c);return d&&d.fields?D.dec(d):null},
+ async putMeta(c,o){if(NET.c.mode==='rtdb')return D.rt('PUT','/rooms/'+c+'/meta',o);return D.fsq('PATCH','/rooms/'+c,o)},
+ async putPlayer(c,id,o){
+  if(NET.c.mode==='rtdb'){const r=await D.rt('PUT','/rooms/'+c+'/players/'+id,o);return{t:r&&r.st}}
+  const r=await D.fsq('PATCH','/rooms/'+c+'/players/'+id,o);return{t:r&&r.updateTime?Date.parse(r.updateTime):0}},
+ async players(c){if(NET.c.mode==='rtdb')return(await D.rt('GET','/rooms/'+c+'/players'))||{};
+  const r=await D.fsq('GET','/rooms/'+c+'/players?pageSize=50');const o={};((r&&r.documents)||[]).forEach(d=>{o[d.name.split('/').pop()]=D.dec(d)});return o},
+ async putEvent(c,id,o){if(NET.c.mode==='rtdb')return D.rt('PUT','/rooms/'+c+'/events/'+id,o);return D.fsq('PATCH','/rooms/'+c+'/events/'+id,o)},
+ async events(c){if(NET.c.mode==='rtdb'){const r=(await D.rt('GET','/rooms/'+c+'/events'))||{};return Object.values(r)}
+  let out=[],tok='';do{const r=await D.fsq('GET','/rooms/'+c+'/events?pageSize=300'+(tok?'&pageToken='+tok:''));((r&&r.documents)||[]).forEach(d=>out.push(D.dec(d)));tok=r&&r.nextPageToken}while(tok);return out}
+};
+const PAL=['#ff6b6b','#4dd0e1','#ffd54f','#81c784','#ba68c8','#ff8a65','#90caf9','#f48fb1'];
+function pcol(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]}
+NET.start=function(){NET.c=netCfg();return !!NET.c};
+NET.me=function(extra){return Object.assign({n:G?G.name:LOB.name,x:Math.round(ME.x),y:Math.round(ME.y),c:++ME.seq,ec:NET.ec||0,col:pcol(MY),st:SV},extra||{})};
+NET.syncClock=async function(){const t0=Date.now();const o=NET.me();if(NET.c.mode==='firestore')delete o.st;const r=await D.putPlayer(NET.code,MY,o);const t1=Date.now();if(r.t)NET.off=r.t-(t0+t1)/2};
+NET.send=async function(ev){let ok=false;for(let i=0;i<3&&!ok;i++){try{await D.putEvent(NET.code,ev.id,ev);ok=true}catch(e){NET.err=e.message;await new Promise(r=>setTimeout(r,400))}}
+ if(ok){NET.ec=(NET.ec||0)+1;NET.pushMe(true)}};
+NET.pushMe=async function(force){const sig=Math.round(ME.x)+','+Math.round(ME.y)+','+(NET.ec||0);const t=Date.now();
+ if(!force&&sig===ME.sent&&t-ME.lastSend<2500)return;ME.sent=sig;ME.lastSend=t;
+ try{const o=NET.me();if(NET.c.mode==='firestore'||ME.sentOnce)delete o.st;ME.sentOnce=1;await D.putPlayer(NET.code,MY,o)}catch(e){NET.err=e.message}};
+NET.merge=function(list){let ch=false;const have=new Set(EV.map(e=>e.id));list.forEach(e=>{if(!have.has(e.id)){EV.push(e);ch=true}});return ch};
+NET.poll=async function(){if(NET.busy||!NET.on)return;NET.busy=1;
+ try{
+  const pl=await D.players(NET.code),t=Date.now();let tot=0;
+  for(const id in pl){const p=pl[id];tot+=p.ec||0;const o=PL[id]||(PL[id]={x:p.x,y:p.y,c:-1,seen:0});
+   if(o.c!==p.c){o.c=p.c;o.seen=t}o.n=p.n;o.col=p.col;o.tx=p.x;o.ty=p.y;if(id!==MY&&o.ty!==undefined&&o.first===undefined){o.x=p.x;o.y=p.y;o.first=1}}
+  NET.evTot=tot;
+  if(!G||!NET.started){const m=await D.getMeta(NET.code);if(m){NET.meta=m;if(m.startAt&&!G)A.beginNet(m)}}
+  if(tot!==NET.evSeen){const evs=await D.events(NET.code);NET.evSeen=tot;if(NET.merge(evs)&&G)rebuild();if(G)drawAll(true)}
+  if(V==='lobby')drawAll(true);
+ }catch(e){NET.err=e.message}
+ NET.busy=0};
+function activeIds(){const t=Date.now(),a=[MY];for(const id in PL)if(id!==MY&&t-PL[id].seen<9000)a.push(id);return a}
+function startLoops(){if(NET.iv)clearInterval(NET.iv);NET.iv=setInterval(()=>{if(NET.on){NET.poll();if(G&&!G.ended||V==='lobby')NET.pushMe()}},NET.c&&NET.c.mode==='firestore'?900:350)}
+
+// ===== UI =====
+var A={};
+function draw(){drawAll()}
+function myPid(){let p=null;try{p=sessionStorage.getItem('det_pid')}catch(e){}if(!p){p=Math.random().toString(36).slice(2,8);try{sessionStorage.setItem('det_pid',p)}catch(e){}}return p}
+function hasCfg(){return !!netCfg()}
+function menuV(){const ar=stat(),sv=ar.filter(x=>x.st==='solved'),best=l=>{const b=sv.filter(x=>x.lvl===l).sort((a,b)=>a.time-b.time)[0];return b?fmt(b.time):'—'};
+ const cfgOk=hasCfg(),hc=(location.hash||'').replace('#','').toUpperCase().slice(0,6);
+ return`<div class="paper"><span class="stamp">سري</span><h2>قسم التحقيقات | ملف قضية</h2><p>بيت فيه سرقة. امشي في البيت، استجوب المشتبهين، افحص الأدلة، وقدّم التقرير. العب لوحدك أو مع صحابك كل واحد من موبايله.</p></div>
+ <label>اسم المحقق</label><input id="nm" value="${localStorage.getItem('det_name')||'محمد'}">
+ <label>مستوى القضية</label><select id="lv"><option value="1">1 - محقق مبتدئ (4 مشتبهين)</option><option value="2">2 - محقق (5 مشتبهين، شاهد كداب)</option><option value="3" selected>3 - خبير، الأصعب (6 مشتبهين، 3 بيكدبوا)</option></select>
+ <label>كود قضية (اختياري، لعب فردي)</label><input id="sd" inputmode="numeric" placeholder="فاضي = قضية جديدة عشوائية">
+ <button style="width:100%" onclick="A.solo()">لعب فردي (من غير إنترنت أو إعدادات)</button>
+ <div class="paper"><h3>لعب جماعي (كل واحد من موبايله)</h3>
+ ${cfgOk?'':'<p class="bad">اللعب الجماعي محتاج إعدادات Firebase في أول الملف (FIREBASE_CONFIG). شوف ملاحظة الإعداد.</p>'}
+ <button ${cfgOk?'':'disabled'} style="width:100%" onclick="A.create()">افتح غرفة جديدة</button>
+ <label>أو ادخل غرفة بالكود</label><input id="jc" value="${hc}" placeholder="كود الغرفة" style="text-transform:uppercase">
+ <button class="g" ${cfgOk?'':'disabled'} style="width:100%" onclick="A.join()">ادخل الغرفة</button><div id="nerr" class="bad"></div></div>
+ <div class="paper"><h3>الأرشيف</h3><p>قضايا محلولة: <b>${sv.length}</b> من ${ar.length} | أحسن وقت: مبتدئ ${best(1)} | محقق ${best(2)} | خبير ${best(3)}</p>
+ ${ar.slice(0,12).map(x=>`<div class="row">${x.no} | ${x.name} | ${LEVELS[x.lvl].name} | <b class="${x.st==='solved'?'ok':'bad'}">${{solved:'اتحلّت',escaped:'المتهم هرب',timeout:'الوقت خلص'}[x.st]}</b> | نقاط ${x.sc} | ${fmt(x.time)} | ${x.d}</div>`).join('')||'<small>مفيش قضايا لسه.</small>'}</div>`}
+function lobbyV(){const act=activeIds(),ids=Object.keys(PL).filter(i=>act.includes(i));if(!ids.includes(MY))ids.unshift(MY);
+ const link=location.href.split('#')[0].split('?')[0]+'#'+NET.code;
+ return`<div class="paper"><span class="stamp">غرفة</span><h2>غرفة التحقيق</h2><p>كود الغرفة:</p><div style="font-size:40px;font-weight:bold;letter-spacing:6px;text-align:center;direction:ltr">${NET.code}</div>
+ <p>ابعتوا اللينك ده لصحابك (كل واحد يفتحه من موبايله ويكتب اسمه):</p><input readonly value="${link}" onclick="this.select()" style="direction:ltr;font-size:12px">
+ <h3>اللاعبين (${ids.length})</h3>${ids.map(i=>`<div class="row"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${pcol(i)}"></span> ${i===MY?G&&G.name||LOB.name:(PL[i]||{}).n||'؟'} ${i===MY?'(أنت)':''}</div>`).join('')}
+ ${LOB.host?`<button style="width:100%" ${ids.length>=2?'':'disabled'} onclick="A.startRoom()">${ids.length>=2?'ابدأ القضية':'استنى لاعب تاني على الأقل'}</button>`:'<p><small>مستنيين اللي فتح الغرفة يبدأ القضية...</small></p>'}
+ <button class="g" onclick="A.leave()">خروج</button><small>${NET.err||''}</small></div>`}
+function whoV(){const act=activeIds(),link=location.href.split('#')[0].split('?')[0]+'#'+(NET.code||'');
+ return`<div class="paper"><h3>الفريق</h3>${G.multi?`<p>كود الغرفة: <b>${NET.code}</b><br><small>${link}</small></p>`:'<p>لعب فردي.</p>'}
+ ${act.map(i=>`<div class="row"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${pcol(i)}"></span> ${i===MY?G.name+' (أنت)':(PL[i]||{}).n||'؟'} ${roleText(i)?'<span class="tag">'+roleText(i)+'</span>':''}</div>`).join('')}
+ ${myRoles()?`<div class="paper"><h3>أدوار الفريق</h3>${PROLES.map(r=>`<div class="row"><b>${r[1]}</b>: ${r[2]}</div>`).join('')}<small>كل واحد فيكم بيفحص حاجة واحدة. أي حاجة يفتحها أي لاعب بتظهر للكل في تبويب الأدلة، فالمطلوب تقولوا لبعض اللي لقيته.</small></div>`:'<small>لعب فردي: إنت بتعمل كل حاجة لوحدك.</small>'}</div>`}
+function susV(){const cs=G.cs;
+ return`<div class="paper"><small>الأسئلة: متبقي ${6-G.qTot} من 6. لازم تقف قريب من المشتبه في البيت عشان تسأله.</small></div>`+cs.ppl.map(p=>{const open=G.selSus===p.id,sts=G.stm.filter(s=>s.who===p.id),fl=G.flags.has(p.id),nr=nearRef('sus',p.id);
+  return`<div class="paper"><div class="sus" onclick="A.sel(${p.id})"><div class="av">${p.n[0]}</div><div><b>${p.n}</b> ${fl?'<span class="tag">⚑ مشتبه</span>':''}<br><small>${p.role} | لابس ${p.col} | واقف ${rp(cs.init[p.id].room).replace('في ','في ')}</small><br><span class="tag">${PERS[p.pers]}</span><span class="tag">أسئلة: ${G.qPer[p.id]||0}/3</span>${nr?'<span class="tag" style="background:#2b7a2b">قريب منك</span>':''}</div></div>
+  ${open?`<div>${sts.map(s=>`<div class="st" data-id="${s.id}" data-who="${s.who}" data-k="${s.k}" data-t="${s.t}" data-y="${s.y===undefined?'':s.y}"><small>${s.src}</small><br>"${ansText(cs,s)}"</div>`).join('')}
+  <button class="g" onclick="A.flag(${p.id})">${fl?'شيل العلامة':'علّم كمشتبه فيه'}</button><hr>
+  ${nr?`<input id="fq${p.id}" placeholder="اكتب سؤالك بإيدك... مثال: كنت فين الساعة 19:50؟">
+  <button ${canAsk(p.id)?'':'disabled'} onclick="A.ask(${p.id})">اسأل (متبقي ${6-G.qTot} سؤال)</button>
+  ${micOk()?`<button class="g" ${canAsk(p.id)?'':'disabled'} onclick="A.mic(${p.id})">اسأل بصوتك</button>`:''}
+  <small>كل سؤال بيتخصم من 6 للقضية و3 للمشتبه الواحد.</small>`:'<small>امشي قدام '+p.n+' في البيت عشان تسأله.</small>'}</div>`:''}</div>`}).join('')}
+function evidV(){const cs=G.cs;
+ return`<div class="paper"><span class="stamp">أحراز</span><h3>أرشيف الأدلة</h3><small>اقف قدام المصدر في البيت وبعدين افتحه. كل مصدر بيخصم ${G.L.cost} ثانية.</small>
+ ${cs.sources.map((s,i)=>{const o=cs.objs.find(x=>x.id===s.id);const nr=nearRef('src',s.id);return`<div class="row"><b>حرز A-${10+i}</b> ${s.n} ${G.opened[s.id]?'<span class="ok">(مفتوح)</span>':nr?`<button onclick="A.open('${s.id}')">افتح</button>`:'<small>(روح عنده في البيت)</small>'}</div>`}).join('')}</div>
+ ${G.evid.length?`<div class="paper"><h3>السجلات</h3>${G.evid.map(e=>`<div class="row" data-id="${e.id}" data-room="${e.room}" data-t="${e.t}" data-names="${e.names===null?'null':e.names.join(',')}">${e.text}</div>`).join('')}</div>`:''}
+ <div class="paper"><h3>المعمل الجنائي (متبقي ${3-Object.keys(G.fUsed).length} تحليل من 3)</h3>
+ ${cs.forensic.map(f=>`<div class="row">${f.n} ${G.fUsed[f.id]?`<div class="q">${G.fUsed[f.id]}</div>`:nearRef('for',f.id)?`<button class="g" onclick="A.forensic('${f.id}')">حلّل (-60 ث)</button>`:'<small>(روح عنده في المكتب)</small>'}</div>`).join('')}</div>`}
+function repV(){const cs=G.cs,p=G.prop,act=activeIds();
+ if(p)return`<div class="paper"><span class="stamp">التقرير</span><h3>اقتراح اتهام</h3><p>الفريق بيقترح اتهام <b>${cs.ppl[p.acc].n}</b> (اقترحه ${p.bn}).<br>موافقين: <b>${p.votes.length}</b> من ${act.length}.</p>
+  ${p.votes.includes(MY)?'<p class="ok">وافقت. مستنيين الباقي...</p>':'<button style="width:100%" onclick="A.vote()">أوافق وأوقّع</button>'}<button class="g" onclick="A.cancel()">إلغاء الاتهام</button></div>`;
+ return`<div class="paper"><span class="stamp">التقرير النهائي</span><h3>التقرير النهائي للقضية ${caseNo()}</h3>
+ <p>أنا المحقق <b>${G.name}</b> ${G.multi?'وفريقي ':''}أقدّم تقريري وأتهم رسمياً:</p>
+ <label>اسم المتهم (اكتبه بإيدك)</label><input id="rn" value="${G.rep.n}" oninput="A.rep('n',this.value)" placeholder="اكتب الاسم هنا">
+ <label>فترة السرقة</label><select id="ri" onchange="A.rep('i',this.value)"><option value="">-- اختار --</option>${[0,1,2,3].map(t=>`<option value="${t}" ${G.rep.i===String(t)?'selected':''}>${lab(t)}</option>`).join('')}</select>
+ ${cs.lvl>1?`<label>مين كذب عشان يغطي على المتهم؟</label><select id="rc" onchange="A.rep('c',this.value)"><option value="">-- اختار --</option>${cs.ppl.map(q=>`<option value="${q.id}" ${G.rep.c===String(q.id)?'selected':''}>${q.n}</option>`).join('')}</select>`:''}
+ <p><small>تناقضات مؤكدة ضد: ${[...G.against].map(i=>cs.ppl[i].n).join('، ')||'لسه ولا حد'}</small></p>
+ <button class="${G.conf?'r':''}" style="width:100%" onclick="A.file()">${G.multi?'اقترح الاتهام على الفريق':G.conf?'وقّع وأقفل القضية (نهائي، مفيش رجوع)':'جهّز التقرير'}</button></div>`}
+// ----- first person view -----
+function rnSafe(id){if(id==='study')return'المكتب';if(id==='hall')return'الممر';const r=ROOMS.find(x=>x.id===id);return r?r.n:'?'}
+function render(){const cv=$('#cv');if(!cv||!G)return;FP.render(cv)}
+function shell(){document.body.classList.add('fp');
+ $('#app').innerHTML=`<canvas id="cv"></canvas>
+ <div id="hud"><div class="hrow"><span id="hd"></span><span id="tm"></span></div></div>
+ <div id="rl"></div><div id="rc"></div>
+ <div id="act"></div>
+ <div id="pad"><button class="pd" data-k="l">◀</button><button class="pd" data-k="u">▲</button><button class="pd" data-k="d">▼</button><button class="pd" data-k="r">▶</button></div>
+ <div id="nav"></div><div id="sheet" class="hide"></div>`;
+ document.querySelectorAll('.pd').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();ME.keys[k]=1},off=e=>{e.preventDefault();ME.keys[k]=0};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+ const cv=$('#cv');let drag=null;
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ME.a,p:ME.pitch||0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;ME.a=drag.a+(e.clientX-drag.x)*0.006;ME.pitch=Math.max(-140,Math.min(140,drag.p-(e.clientY-drag.y)*1.4))});
+ cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointercancel',()=>{drag=null});
+ G.nearKey='-'}
+function actOk(n){if(n.kind==='sus')return can('ask');if(n.kind==='for')return can('forensic');if(n.kind==='cam')return can('cam');return can('rec')}
+function actLabel(n){if(n.kind==='sus')return can('ask')?'استجوب '+n.label:'استجوب (دور المحقق)';
+ if(n.kind==='for')return can('forensic')?'افحص: '+n.label:'افحص (دور الطبيب الشرعي)';
+ if(n.kind==='cam')return can('cam')?'افحص: '+n.label:'افحص (دور المصوّر)';
+ return can('rec')?'كلّم '+n.label:'افحص (دور المحلل)'}
+function updAct(){const n=nearest(),key=n?n.id+':'+G.qTot+Object.keys(G.opened).length+Object.keys(G.fUsed).length:'-';if(G.nearKey===key)return;G.nearKey=key;
+ const a=$('#act');if(!a)return;
+ if(!n){a.innerHTML='<small style="color:#d8c58f;text-shadow:0 1px 4px #000">امشي بالأسهم، ولفّ بإصبعك على الشاشة.</small>';return}
+ a.innerHTML=`<button class="${actOk(n)?'':'g'}" ${actOk(n)?'':'disabled'} style="width:100%" onclick="A.interact()">${actLabel(n)}</button>`}
+var TABS=[['file','الملف',fileV],['sus','المشتبهين',susV],['evid','الأدلة',evidV],['contr','التناقض',contrV],['book','الدفتر',bookV],['chief','الرئيس',chiefV],['report','التقرير',repV],['who','الفريق',whoV]];
+function unread(){return G?Math.max(0,G.chat.length-(G.seen||0)):0}
+function drawAll(soft){const el=$('#app');if(!el)return;
+ if(V==='menu'){el.innerHTML=menuV();return}
+ if(V==='lobby'){el.innerHTML=lobbyV();return}
+ if(!G)return;
+ if(G.ended){stopLoop();document.body.classList.add('ended');el.innerHTML=endV2();A.endScene();return}
+ if(!$('#cv'))shell();
+ $('#hd').textContent=caseNo()+' | '+G.name+(G.multi?' | '+activeIds().length+' لاعب':'');
+ const _rl=$('#rl');if(_rl)_rl.textContent=rnSafe(roomAt(ME.x,ME.y));
+ const _rc=$('#rc');if(_rc){const mr=myRoles();_rc.textContent=mr?'دورك: '+mr.map(roleName).join(' + '):'';_rc.style.display=mr?'':'none'}
+ $('#nav').innerHTML=TABS.map(t=>`<button class="${G.sheet&&G.tab===t[0]?'on':'g'}" onclick="A.tab('${t[0]}')">${t[1]}${t[0]==='chief'&&unread()?`<span class="badge">${unread()}</span>`:''}</button>`).join('');
+ const sh=$('#sheet');sh.className=G.sheet?'':'hide';
+ const ae=document.activeElement;const typing=ae&&sh.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+ if(G.sheet&&!(soft&&typing)){const t=TABS.find(x=>x[0]===G.tab);sh.innerHTML=`<button class="r" style="position:sticky;top:0" onclick="A.close()">إغلاق ✕</button>`+t[2]();if(G.tab==='chief')G.seen=G.chat.length}
+ G.nearKey='-';updAct()}
+function endV2(){return __endBody()}
+function stopLoop(){if(A.raf){cancelAnimationFrame(A.raf);A.raf=0}}
+A.loop=function(t){if(!G||G.ended||V!=='game'){A.raf=0;return}const dt=(t-(A.lt||t))/1000;A.lt=t;step(dt);render();updAct();A.raf=requestAnimationFrame(A.loop)};
+A.tick=function(){if(!G||G.ended)return;const t=$('#tm');if(t){t.textContent=fmt(G.timeLeft);t.className=G.timeLeft<G.L.limit*.2?'low':''}
+ const L=G.L.limit,tl=G.timeLeft,b=G.chat.length;
+ if(tl<=L*.5)chief('half',`نص الوقت عدّى يا ${G.name}. محتاج منكم تحديث دلوقتي: عندكم مشتبه؟ ابعتوا اسمه من تبويب الرئيس.`);
+ if(tl<=L*.2)chief('late',`فاضل أقل من ${Math.ceil(tl/60)+1} دقيقة. الصحافة بدأت تسأل. عايز اسم المتهم في التقرير قبل ما الوقت يخلص.`);
+ if(tl<=L*.06)chief('last','دقيقة وتتقفل القضية. اكتبوا التقرير حالاً.');
+ if(tl<=0){M.finish('timeout');if(!G.saved){G.saved=1;saveArch()}drawAll();return}
+ if(G.prop&&G.prop.by===MY&&activeIds().every(i=>G.prop.votes.includes(i))){dispatch('sign');return}
+ const lk=lockNow();DARK=null;const dk0=darkNow();if(dk0){DARK={};DARK[dk0.room]=1}
+ if(lk&&G._lock!==lk.t0){G._lock=lk.t0;chief('lock'+lk.t0,'سمعت صوت باب '+rnSafe(lk.room)+' بيتقفل من جوه. في حد جوه الأوضة دي ومش هتقدروا تدخلوا.');toast('صوت باب بيتقفل في '+rnSafe(lk.room)+'!');if(typeof SFX!=='undefined')SFX.door()}
+ if(dk0&&G._dark!==G.cs.darkT0){G._dark=G.cs.darkT0;chief('dark'+G.cs.darkT0,'النور قطع في '+rnSafe(dk0.room)+'. الأوضة دي بقت ضلمة خالص.');toast('النور قطع في '+rnSafe(dk0.room))}
+ if(G.chat.length!==b)drawAll(true)};
+// ----- actions -----
+A.menu=function(){leaveNet();G=null;EV=[];V='menu';stopLoop();document.body.classList.remove('fp');document.body.classList.remove('ended');drawAll()};
+A.leave=A.menu;
+A.endScene=function(){if(!G||!G.ended||G._endShown)return;G._endShown=1;
+ const cv=$('#endcv');
+ if(cv){try{const x=cv.getContext('2d'),w=cv.width,h=cv.height;const p=G.cs.ppl[G.cs.c];
+  const g=x.createRadialGradient(w/2,h*0.4,8,w/2,h*0.4,w*0.85);g.addColorStop(0,'#ffd9a040');g.addColorStop(1,'#00000000');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const img=personSprite(p.col,p.g==='f'?'#d9a97a':'#c99a6a',p.g==='f'?'#3a2418':'#1e1410');
+  const hh=h*0.9,ww=hh*144/300;x.drawImage(img,(w-ww)/2,h*0.05,ww,hh);}catch(e){}}
+ if(typeof SFX!=='undefined'){try{if(G.ended.st==='solved')SFX.win();else SFX.lose();if(SFX.drone&&SFX.ctx)SFX.drone.gain.setTargetAtTime(0,SFX.ctx.currentTime,0.5)}catch(e){}}};
+A.roomFlash=function(r){const e=$('#rl');if(!e)return;e.style.opacity='1';e.textContent=rnSafe(r);clearTimeout(A._rf);A._rf=setTimeout(()=>{const x=$('#rl');if(x)x.style.opacity='.55'},2400)};
+function leaveNet(){NET.on=false;NET.started=false;NET.code='';NET.evSeen=-1;NET.ec=0;NET.meta=null;PL={};clearInterval(NET.iv);NET.off=0}
+A.begin=function(o){EV=EV||[];G={cs:getCase(o.seed,o.lvl),L:LEVELS[o.lvl],seed:o.seed,lvl:o.lvl,startAt:o.startAt,name:o.name,multi:!!o.multi,tab:'file',sheet:false,selSus:null,ca:'',cb:'',rep:{n:'',i:'',c:''},conf:false,visited:{file:1},seen:0,seq:0,saved:0};
+ Object.defineProperty(G,'timeLeft',{get(){return G.L.limit-(RP?G.el:elapsed())-G.pen},set(v){G.pen+=G.timeLeft-v}});
+ G.roles=o.roles||{};
+ resetShared();ME.x=360+Math.floor(Math.random()*80);ME.y=290+Math.floor(Math.random()*40);ME.keys={};ME.a=-Math.PI/2;ME.pitch=58;ME.room=roomAt(ME.x,ME.y);
+ if(typeof SFX!=='undefined')SFX.init();
+ V='game';rebuild();
+ clearInterval(A.ti);A.ti=setInterval(A.tick,500);stopLoop();drawAll();A.raf=requestAnimationFrame(A.loop)};
+A.solo=function(){const n=$('#nm').value.trim()||'المحقق';localStorage.setItem('det_name',n);leaveNet();MY='me';EV=[];
+ A.begin({seed:+$('#sd').value||Math.floor(Math.random()*900000)+1000,lvl:+$('#lv').value,startAt:Date.now(),name:n,multi:false})};
+async function enter(code,host,name,lvl,seed){
+ NET.c=netCfg();MY=myPid();NET.on=true;NET.code=code;NET.host=host;NET.started=false;NET.evSeen=-1;NET.ec=0;EV=[];PL={};G=null;
+ LOB={name,host,lvl,seed};
+ await NET.syncClock();V='lobby';startLoops();drawAll()}
+A.create=async function(){try{const n=$('#nm').value.trim()||'المحقق';localStorage.setItem('det_name',n);const lvl=+$('#lv').value,seed=Math.floor(Math.random()*900000)+1000;
+  NET.c=netCfg();const al='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<4;i++)code+=al[Math.floor(Math.random()*al.length)];
+  MY=myPid();await D.putMeta(code,{seed,lvl,hn:n,startAt:0});await enter(code,true,n,lvl,seed)}catch(e){$('#nerr').textContent='مقدرتش أكلم Firebase: '+e.message}};
+A.join=async function(){try{const n=$('#nm').value.trim()||'المحقق';localStorage.setItem('det_name',n);const code=$('#jc').value.trim().toUpperCase();if(!code)return;
+  NET.c=netCfg();MY=myPid();const m=await D.getMeta(code);if(!m){$('#nerr').textContent='الغرفة دي مش موجودة';return}await enter(code,false,n,m.lvl,m.seed)}catch(e){$('#nerr').textContent='مقدرتش أكلم Firebase: '+e.message}};
+A.startRoom=async function(){const m=Object.assign({},NET.meta||{seed:LOB.seed,lvl:LOB.lvl,hn:LOB.name},{startAt:Math.floor(now())});
+ const ids=[MY].concat(Object.keys(PL).filter(i=>i!==MY));m.roles=assignRoles(ids);
+ try{await D.putMeta(NET.code,m)}catch(e){NET.err=e.message;return}
+ NET.started=true;A.begin({seed:m.seed,lvl:m.lvl,startAt:m.startAt,name:LOB.name,multi:true,roles:m.roles});NET.evSeen=-1};
+A.beginNet=function(m){NET.started=true;A.begin({seed:m.seed,lvl:m.lvl,startAt:m.startAt,name:LOB.name,multi:true,roles:m.roles});NET.evSeen=-1};
+A.again=function(){const lv=G.lvl,n=G.name,mu=G.multi;if(mu){A.menu();return}leaveNet();MY='me';EV=[];A.begin({seed:Math.floor(Math.random()*900000)+1000,lvl:lv,startAt:Date.now(),name:n,multi:false})};
+A.tab=function(t){G.tab=t;G.sheet=true;if(!G.visited[t]){G.visited[t]=1;dispatch('visit',[t])}else drawAll()};
+A.close=function(){G.sheet=false;drawAll()};
+A.interact=function(){const n=nearest();if(!n)return;if(n.kind==='sus'){G.selSus=n.ref;A.tab('sus')}else A.tab('evid');drawAll()};
+A.sel=function(i){G.selSus=G.selSus===i?null:i;drawAll()};
+function micOk(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+A.ask=function(pid,text){const el=$('#fq'+pid);const v=(text!==undefined&&text!==null)?String(text).trim():(el?el.value.trim():'');if(!v)return toast('اكتب سؤالك الأول');if(el)el.value='';dispatch('ask',[pid,v])};
+A.mic=function(pid){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('الميكروفون مش مدعوم في المتصفح ده');
+ try{const r=new SR();r.lang='ar-EG';r.interimResults=false;r.maxAlternatives=1;
+  r.onresult=e=>{const t=e.results[0][0].transcript;const el=$('#fq'+pid);if(el)el.value=t;A.ask(pid)};
+  r.onerror=e=>toast('مقدرتش أسمعك: '+(e.error||''));
+  r.start();toast('اتكلم دلوقتي...')}catch(e){toast('الميكروفون مش شغال')}};
+A.flag=i=>dispatch('flag',[i]);
+A.q1=(i,t)=>dispatch('q1',[i,+t]);A.q2=i=>dispatch('q2',[i]);A.q3=i=>dispatch('q3',[i]);
+A.open=id=>dispatch('open',[id]);A.forensic=id=>dispatch('forensic',[id]);A.hintUse=()=>dispatch('hint');
+A.setC=function(w,v){G['c'+w]=v};
+A.check=function(){if(!G.ca||!G.cb)return toast('اختار شهادة ودليل');dispatch('check',[G.ca,G.cb])};
+A.upd=function(){const v=$('#upd').value;if(v==='')return toast('اختار اسم');dispatch('upd',[+v])};
+A.rep=function(k,v){G.rep[k]=v;G.conf=false};
+A.file=function(){const cs=G.cs,n=norm(G.rep.n);if(!n)return toast('اكتب اسم المتهم في التقرير');
+ const id=cs.ppl.findIndex(p=>norm(p.n)===n);if(id<0)return toast('الاسم مش من المشتبهين');
+ if(G.rep.i==='')return toast('اختار فترة السرقة');if(cs.lvl>1&&G.rep.c==='')return toast('اختار مين غطّى على المتهم');
+ if(!G.against.has(id)){dispatch('prop',[id,+G.rep.i,G.rep.c,G.rep.n]);return}
+ if(!G.multi&&!G.conf){G.conf=true;drawAll();return}
+ G.conf=false;dispatch('prop',[id,+G.rep.i,G.rep.c,G.rep.n])};
+A.vote=()=>dispatch('vote');A.cancel=()=>dispatch('cancel');
+window.addEventListener('keydown',e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'}[e.key];if(m&&G&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){ME.keys[m]=1;e.preventDefault()}});
+window.addEventListener('keyup',e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'}[e.key];if(m)ME.keys[m]=0});
+drawAll();
+
 </script></body></html>
